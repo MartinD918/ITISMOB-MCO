@@ -7,4 +7,30 @@
     <string name="att_workload_under">Below average</string>
     <string name="att_workload_normal">On par</string>
     <string name="att_workload_no_peers">No peers</string>
+
+    <!-- Resident list (Navato) -->
+    <plurals name="att_residents_header_fmt">
+        <item quantity="one">%d resident</item>
+        <item quantity="other">%d residents</item>
+    </plurals>
+    <string name="att_residents_hint">Tap a resident to open their dashboard and case history.</string>
+    <string name="att_residents_empty_title">No residents yet</string>
+    <string name="att_residents_empty_message">Residents the admin assigns to you will appear here.</string>
+    <plurals name="att_resident_cases_fmt">
+        <item quantity="one">%d case logged</item>
+        <item quantity="other">%d cases logged</item>
+    </plurals>
+    <plurals name="att_resident_waiting_fmt">
+        <item quantity="one">%d waiting for review</item>
+        <item quantity="other">%d waiting for review</item>
+    </plurals>
+    <string name="att_resident_all_reviewed">All reviewed</string>
+    <string name="att_resident_year_rotation_fmt">Year %1$d · %2$s</string>
+    <string name="att_resident_year_only_fmt">Year %1$d</string>
+
+    <!-- Resident detail (Navato) -->
+    <string name="att_detail_tab_dashboard">Dashboard</string>
+    <string name="att_detail_tab_history">Case History</string>
+    <string name="att_detail_subtitle_fmt">Year %1$d · %2$s</string>
+    <string name="att_detail_not_found">That resident could not be found.</string>
 </resources>
