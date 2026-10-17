@@ -35,7 +35,7 @@ public class UserViewHolder extends RecyclerView.ViewHolder {
         emailTv.setText(u.getEmail());
         AttUi.paintRole(roleTv, u.getRole());
         if (u.isResident()) {
-            roleTv.setText(NameUtils.roleLabel(u.getRole()) + " · " + ctx.getString(R.string.admin_user_year_fmt, u.getYearLevel()));
+            roleTv.setText(ctx.getString(R.string.admin_user_role_year_fmt, NameUtils.roleLabel(u.getRole()), u.getYearLevel()));
         }
         // A deactivated account is greyed out and tagged.
         inactiveTv.setVisibility(u.isActive() ? View.GONE : View.VISIBLE);

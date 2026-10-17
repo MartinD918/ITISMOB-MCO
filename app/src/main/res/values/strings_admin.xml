@@ -12,11 +12,11 @@
     <string name="admin_year_subtitle">Cases logged by the residents of each year level.</string>
     <string name="admin_year_label_fmt">Year %1$d</string>
     <string name="admin_workload_title">Workload distribution</string>
-    <string name="admin_workload_subtitle">Each resident compared with the average of their year level. Within 25% of the average counts as on par.</string>
+    <string name="admin_workload_subtitle">Each resident compared with the average of their year level. Within 25 percent of the average counts as on par.</string>
     <string name="admin_workload_year_fmt">Year %1$d · average %2$s cases</string>
     <string name="admin_workload_year_empty_fmt">Year %1$d · no residents</string>
     <string name="admin_workload_summary_fmt">%1$d above average · %2$d below average</string>
-    <string name="admin_workload_balanced">Everyone is within 25% of their year-level average.</string>
+    <string name="admin_workload_balanced">Everyone is within 25 percent of their year-level average.</string>
     <string name="admin_category_title">Obstetrics vs Gynecology</string>
     <string name="admin_category_subtitle">All logged cases by category.</string>
     <string name="admin_category_ob">Obstetrics (OB)</string>
@@ -37,7 +37,7 @@
     <string name="admin_users_deactivated">Deactivated</string>
     <string name="admin_users_empty_title">No accounts found</string>
     <string name="admin_users_empty_message">Try a different search or role filter.</string>
-    <string name="admin_user_year_fmt">Year %1$d</string>
+    <string name="admin_user_role_year_fmt">%1$s · Year %2$d</string>
 
     <!-- Add account -->
     <string name="admin_add_title">Add Account</string>

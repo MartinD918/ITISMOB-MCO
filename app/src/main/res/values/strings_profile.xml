@@ -7,9 +7,7 @@
     <string name="profile_section_professional">Professional details</string>
     <string name="profile_section_education">Education and training</string>
     <string name="profile_section_certs">Certifications</string>
-    <string name="profile_section_account">Account</string>
     <string name="profile_label_email">Email</string>
-    <string name="profile_label_role">Role</string>
     <string name="profile_label_specialty">Specialty</string>
     <string name="profile_label_subspecialty">Sub-specialty</string>
     <string name="profile_label_year">Year level</string>

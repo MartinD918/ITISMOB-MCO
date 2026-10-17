@@ -51,7 +51,6 @@
 
     <string name="att_bar_title">Total cases per resident</string>
     <string name="att_bar_subtitle">Every case each of your residents has logged.</string>
-    <string name="att_bar_series">Cases</string>
     <string name="att_chart_no_data">No cases logged yet</string>
 
     <string name="att_pie_title">Types of cases per resident</string>
@@ -78,7 +77,7 @@
     <string name="att_progress_expand_desc">Show requirement details</string>
 
     <string name="att_workload_title">Workload distribution</string>
-    <string name="att_workload_subtitle">Each resident\'s case volume compared with the average of all residents in the same year level (within 25% counts as on par).</string>
+    <string name="att_workload_subtitle">Each resident\'s case volume compared with the average of all residents in the same year level (within 25 percent counts as on par).</string>
     <string name="att_workload_legend_over">Above average: may be carrying more than their share.</string>
     <string name="att_workload_legend_under">Below average: may need more exposure.</string>
 </resources>
