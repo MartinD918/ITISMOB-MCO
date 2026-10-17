@@ -1,0 +1,67 @@
+<resources>
+    <!-- Profile (Navato) -->
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_logout_title">Log out?</string>
+    <string name="profile_logout_message">You will need to sign in again to use MedVault.</string>
+    <string name="profile_section_professional">Professional details</string>
+    <string name="profile_section_education">Education and training</string>
+    <string name="profile_section_certs">Certifications</string>
+    <string name="profile_label_email">Email</string>
+    <string name="profile_label_specialty">Specialty</string>
+    <string name="profile_label_subspecialty">Sub-specialty</string>
+    <string name="profile_label_year">Year level</string>
+    <string name="profile_label_experience">Years of experience</string>
+    <string name="profile_label_hospitals">Hospital affiliations</string>
+    <string name="profile_label_rotation">Current rotation</string>
+    <string name="profile_label_supervisor">Supervising attending</string>
+    <string name="profile_label_school">Medical school</string>
+    <string name="profile_label_residency">Residency training</string>
+    <string name="profile_label_fellowship">Fellowship training</string>
+    <plurals name="profile_years_fmt">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <string name="profile_unassigned">Not assigned</string>
+    <string name="profile_no_certs">No certifications added yet.</string>
+    <string name="profile_not_found">This profile could not be loaded.</string>
+
+    <!-- Edit profile (Navato) -->
+    <string name="profile_edit_title">Edit Profile</string>
+    <string name="profile_edit_change_photo">Change photo</string>
+    <string name="profile_edit_remove_photo">Remove photo</string>
+    <string name="profile_edit_section_personal">Personal information</string>
+    <string name="profile_edit_first_name">First name</string>
+    <string name="profile_edit_last_name">Last name</string>
+    <string name="profile_edit_email_helper">Your email is your login, so it cannot be changed here.</string>
+    <string name="profile_edit_year_helper">Set by the department admin.</string>
+    <string name="profile_edit_rotation">Current rotation</string>
+    <string name="profile_edit_subspecialty">Sub-specialty</string>
+    <string name="profile_edit_experience">Years of experience</string>
+    <string name="profile_edit_hospitals">Hospital affiliations</string>
+    <string name="profile_edit_hospitals_helper">Separate hospitals with a semicolon (;).</string>
+    <string name="profile_edit_fellowship">Fellowship training</string>
+    <string name="profile_edit_school">Medical school</string>
+    <string name="profile_edit_school_other">Name of your medical school</string>
+    <string name="profile_edit_residency">Residency training</string>
+    <string name="profile_edit_certs_hint">Tap the x on a certification to remove it.</string>
+    <string name="profile_edit_cert_add">Add certification</string>
+    <string name="profile_edit_cert_dialog_title">Add a certification</string>
+    <string name="profile_edit_cert_hint">Certification name</string>
+    <string name="profile_edit_cert_add_confirm">Add</string>
+    <string name="profile_edit_cert_remove_desc">Remove certification</string>
+    <string name="profile_edit_section_password">Change password</string>
+    <string name="profile_edit_password_helper">Leave these blank to keep your current password.</string>
+    <string name="profile_edit_password_current">Current password</string>
+    <string name="profile_edit_password_new">New password (at least 8 characters)</string>
+    <string name="profile_edit_password_confirm">Confirm new password</string>
+    <string name="profile_edit_save">Save changes</string>
+    <string name="profile_edit_saved">Profile updated</string>
+    <string name="profile_edit_error_first">Enter your first name</string>
+    <string name="profile_edit_error_last">Enter your last name</string>
+    <string name="profile_edit_error_school">Enter the name of your medical school</string>
+    <string name="profile_edit_error_password_current">That is not your current password</string>
+    <string name="profile_edit_error_password_new">Use at least 8 characters</string>
+    <string name="profile_edit_error_password_match">The two passwords do not match</string>
+    <string name="profile_edit_error_password_required">Enter your current password</string>
+</resources>

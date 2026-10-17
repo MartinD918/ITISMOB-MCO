@@ -1,0 +1,83 @@
+<resources>
+    <!-- Shared bits used by attending / profile / admin screens -->
+    <string name="att_profile_photo_desc">Profile picture</string>
+    <string name="att_workload_detail_fmt">Year %1$d · %2$d cases · year average %3$s</string>
+    <string name="att_workload_alone_fmt">Year %1$d · %2$d cases</string>
+    <string name="att_workload_over">Above average</string>
+    <string name="att_workload_under">Below average</string>
+    <string name="att_workload_normal">On par</string>
+    <string name="att_workload_no_peers">No peers</string>
+
+    <!-- Resident list (Navato) -->
+    <plurals name="att_residents_header_fmt">
+        <item quantity="one">%d resident</item>
+        <item quantity="other">%d residents</item>
+    </plurals>
+    <string name="att_residents_hint">Tap a resident to open their dashboard and case history.</string>
+    <string name="att_residents_empty_title">No residents yet</string>
+    <string name="att_residents_empty_message">Residents the admin assigns to you will appear here.</string>
+    <plurals name="att_resident_cases_fmt">
+        <item quantity="one">%d case logged</item>
+        <item quantity="other">%d cases logged</item>
+    </plurals>
+    <plurals name="att_resident_waiting_fmt">
+        <item quantity="one">%d waiting for review</item>
+        <item quantity="other">%d waiting for review</item>
+    </plurals>
+    <string name="att_resident_all_reviewed">All reviewed</string>
+    <string name="att_resident_year_rotation_fmt">Year %1$d · %2$s</string>
+    <string name="att_resident_year_only_fmt">Year %1$d</string>
+
+    <!-- Resident detail (Navato) -->
+    <string name="att_detail_tab_dashboard">Dashboard</string>
+    <string name="att_detail_tab_history">Case History</string>
+    <string name="att_detail_subtitle_fmt">Year %1$d · %2$s</string>
+    <string name="att_detail_not_found">That resident could not be found.</string>
+
+    <!-- Attending dashboard (Estrella) -->
+    <string name="att_dash_welcome_fmt">Welcome, %1$s</string>
+    <plurals name="att_dash_overview_fmt">
+        <item quantity="one">Overview of your %d resident</item>
+        <item quantity="other">Overview of your %d residents</item>
+    </plurals>
+    <string name="att_dash_empty_title">No residents assigned</string>
+    <string name="att_dash_empty_message">Once the admin assigns residents to you, their progress will appear here.</string>
+
+    <string name="att_dash_section_review">Review summary</string>
+    <string name="att_tile_reviewed">Cases reviewed</string>
+    <string name="att_tile_approved">Approved</string>
+    <string name="att_tile_flagged">Flagged for revision</string>
+    <string name="att_tile_pending">Pending review</string>
+
+    <string name="att_bar_title">Total cases per resident</string>
+    <string name="att_bar_subtitle">Every case each of your residents has logged.</string>
+    <string name="att_chart_no_data">No cases logged yet</string>
+
+    <string name="att_pie_title">Types of cases per resident</string>
+    <string name="att_pie_subtitle">Swipe to see each resident\'s top 5 procedures.</string>
+    <string name="att_pie_page_fmt">%1$s · Year %2$d</string>
+    <plurals name="att_pie_total_fmt">
+        <item quantity="one">%d case</item>
+        <item quantity="other">%d cases</item>
+    </plurals>
+    <string name="att_pie_other">Other</string>
+
+    <string name="att_progress_title">Resident progress</string>
+    <string name="att_progress_subtitle">Board requirements for each year level, counted from approved cases only. Tap a row for the details.</string>
+    <string name="att_progress_col_resident">Resident</string>
+    <string name="att_progress_col_year">Year</string>
+    <string name="att_progress_col_done">Accomplished?</string>
+    <string name="att_progress_yes">Yes</string>
+    <string name="att_progress_no">Not yet</string>
+    <string name="att_progress_met_fmt">%1$d of %2$d requirements met · %3$d%% overall</string>
+    <string name="att_progress_none">No board requirements are set for this year level.</string>
+    <string name="att_progress_col_procedure">Procedure</string>
+    <string name="att_progress_col_accomplished">Done</string>
+    <string name="att_progress_col_needed">Needed</string>
+    <string name="att_progress_expand_desc">Show requirement details</string>
+
+    <string name="att_workload_title">Workload distribution</string>
+    <string name="att_workload_subtitle">Each resident\'s case volume compared with the average of all residents in the same year level (within 25 percent counts as on par).</string>
+    <string name="att_workload_legend_over">Above average: may be carrying more than their share.</string>
+    <string name="att_workload_legend_under">Below average: may need more exposure.</string>
+</resources>

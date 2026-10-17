@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resident Dashboard + Case History (owner: Navato): two tabs hosting other owners' fragments. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mv_background"
+    android:orientation="vertical"
+    tools:context=".ui.attending.ResidentDetailActivity">
+
+    <include layout="@layout/view_toolbar" />
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/detailTabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/mv_surface"
+        app:tabIndicatorColor="@color/mv_primary"
+        app:tabSelectedTextColor="@color/mv_primary"
+        app:tabTextColor="@color/mv_text_muted" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/detailPager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

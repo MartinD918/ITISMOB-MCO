@@ -1,0 +1,97 @@
+<resources>
+    <!-- Admin dashboard -->
+    <string name="admin_dash_heading">Department at a glance</string>
+    <string name="admin_dash_subtitle">PGH Department of OB-GYN · all residents and attendings</string>
+    <string name="admin_tile_residents">Active residents</string>
+    <string name="admin_tile_attendings">Active attendings</string>
+    <string name="admin_tile_cases">Total cases</string>
+    <string name="admin_tile_pending">Pending review</string>
+    <string name="admin_tile_approved">Approved</string>
+    <string name="admin_tile_flagged">Flagged for revision</string>
+    <string name="admin_year_title">Cases per year level</string>
+    <string name="admin_year_subtitle">Cases logged by the residents of each year level.</string>
+    <string name="admin_year_label_fmt">Year %1$d</string>
+    <string name="admin_workload_title">Workload distribution</string>
+    <string name="admin_workload_subtitle">Each resident compared with the average of their year level. Within 25 percent of the average counts as on par.</string>
+    <string name="admin_workload_year_fmt">Year %1$d · average %2$s cases</string>
+    <string name="admin_workload_year_empty_fmt">Year %1$d · no residents</string>
+    <string name="admin_workload_summary_fmt">%1$d above average · %2$d below average</string>
+    <string name="admin_workload_balanced">Everyone is within 25 percent of their year-level average.</string>
+    <string name="admin_category_title">Obstetrics vs Gynecology</string>
+    <string name="admin_category_subtitle">All logged cases by category.</string>
+    <string name="admin_category_ob">Obstetrics (OB)</string>
+    <string name="admin_category_gyn">Gynecology (GYN)</string>
+    <string name="admin_no_data">No cases logged yet</string>
+
+    <!-- User management -->
+    <string name="admin_users_search_hint">Search by name or email</string>
+    <string name="admin_users_filter_all">All</string>
+    <string name="admin_users_filter_residents">Residents</string>
+    <string name="admin_users_filter_attendings">Attendings</string>
+    <string name="admin_users_filter_admins">Admins</string>
+    <plurals name="admin_users_count_fmt">
+        <item quantity="one">%d account</item>
+        <item quantity="other">%d accounts</item>
+    </plurals>
+    <string name="admin_users_add">Add account</string>
+    <string name="admin_users_deactivated">Deactivated</string>
+    <string name="admin_users_empty_title">No accounts found</string>
+    <string name="admin_users_empty_message">Try a different search or role filter.</string>
+    <string name="admin_user_role_year_fmt">%1$s · Year %2$d</string>
+
+    <!-- Add account -->
+    <string name="admin_add_title">Add Account</string>
+    <string name="admin_add_intro">Only the department admin creates accounts. Share the temporary password with the new user; they can change it from their profile.</string>
+    <string name="admin_add_section_account">Account</string>
+    <string name="admin_add_first_name">First name</string>
+    <string name="admin_add_last_name">Last name</string>
+    <string name="admin_add_email">Email</string>
+    <string name="admin_add_password">Temporary password</string>
+    <string name="admin_add_password_helper">At least 8 characters.</string>
+    <string name="admin_add_role">Role</string>
+    <string name="admin_add_section_resident">Resident details</string>
+    <string name="admin_add_section_attending">Attending details</string>
+    <string name="admin_add_year">Year level</string>
+    <string name="admin_add_supervisor">Supervising attending</string>
+    <string name="admin_add_rotation">Current rotation</string>
+    <string name="admin_add_subspecialty">Sub-specialty</string>
+    <string name="admin_add_save">Create account</string>
+    <string name="admin_add_saved_fmt">Account created for %1$s</string>
+    <string name="admin_role_resident">Resident</string>
+    <string name="admin_role_attending">Attending</string>
+    <string name="admin_role_admin">Admin</string>
+    <string name="admin_error_first">Enter a first name</string>
+    <string name="admin_error_last">Enter a last name</string>
+    <string name="admin_error_email_required">Enter an email address</string>
+    <string name="admin_error_email_format">That does not look like an email address</string>
+    <string name="admin_error_email_taken">An account with this email already exists</string>
+    <string name="admin_error_password">Use at least 8 characters</string>
+    <string name="admin_error_role">Choose a role</string>
+    <string name="admin_error_year">Choose a year level (1 to 4)</string>
+    <string name="admin_error_supervisor">Choose a supervising attending</string>
+    <string name="admin_error_no_attendings">There are no active attendings yet. Add an attending account first.</string>
+
+    <!-- Edit user -->
+    <string name="admin_edit_title">Edit Account</string>
+    <string name="admin_edit_not_found">That account could not be found.</string>
+    <string name="admin_edit_section_role">Role and assignment</string>
+    <string name="admin_edit_role_locked">You cannot change your own role.</string>
+    <string name="admin_edit_role_warning">Changing a role keeps the account\'s history, but role-specific details (year level, supervising attending) are reset.</string>
+    <string name="admin_edit_section_status">Account status</string>
+    <string name="admin_edit_status_active">Active. This user can sign in.</string>
+    <string name="admin_edit_status_inactive">Deactivated. This user cannot sign in. Their cases are kept.</string>
+    <string name="admin_edit_deactivate">Deactivate account</string>
+    <string name="admin_edit_reactivate">Reactivate account</string>
+    <string name="admin_edit_self_note">You cannot deactivate your own account.</string>
+    <string name="admin_edit_deactivate_title">Deactivate this account?</string>
+    <string name="admin_edit_deactivate_message_fmt">%1$s will no longer be able to sign in. Their cases and history are kept, and you can reactivate the account later.</string>
+    <string name="admin_edit_reactivate_title">Reactivate this account?</string>
+    <string name="admin_edit_reactivate_message_fmt">%1$s will be able to sign in again.</string>
+    <string name="admin_edit_deactivated_toast_fmt">%1$s was deactivated</string>
+    <string name="admin_edit_reactivated_toast_fmt">%1$s was reactivated</string>
+    <string name="admin_edit_view_resident">View dashboard and case history</string>
+    <string name="admin_edit_save">Save changes</string>
+    <string name="admin_edit_saved_fmt">Changes saved for %1$s</string>
+    <string name="admin_edit_error_has_residents_fmt">%1$d residents are still assigned to this attending. Reassign them first.</string>
+    <string name="admin_edit_deactivate_residents_fmt">%1$d residents are still assigned to this attending; reassign them so their cases can still be reviewed.</string>
+</resources>
