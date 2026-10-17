@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resident Dashboard (owner: Dumpit). Names start with dash_. -->
+<resources>
+    <string name="dash_greeting_morning_fmt">Good morning, Dr. %1$s</string>
+    <string name="dash_greeting_afternoon_fmt">Good afternoon, Dr. %1$s</string>
+    <string name="dash_greeting_evening_fmt">Good evening, Dr. %1$s</string>
+    <string name="dash_subtitle_fmt">Year %1$d resident · %2$s</string>
+    <string name="dash_subtitle_no_rotation_fmt">Year %1$d resident</string>
+    <string name="dash_total_label">Cases logged</string>
+    <string name="dash_approved_label">Approved</string>
+
+    <string name="dash_eval_title">Next evaluation</string>
+    <string name="dash_eval_today">Today</string>
+    <plurals name="dash_eval_caption">
+        <item quantity="one">day to go · %1$s</item>
+        <item quantity="other">days to go · %1$s</item>
+    </plurals>
+    <string name="dash_eval_today_caption">Evaluation day · %1$s</string>
+    <string name="dash_eval_none_caption">No evaluation scheduled — the department has not posted a date yet.</string>
+
+    <string name="dash_req_title">Minimum requirements</string>
+    <string name="dash_req_subtitle_fmt">Year %1$d · counts approved cases only</string>
+    <string name="dash_req_count_fmt">%1$d / %2$d</string>
+    <string name="dash_req_empty_fmt">No minimums are set for year %1$d yet.</string>
+    <string name="dash_req_done_cd">Requirement met</string>
+
+    <string name="dash_acc_title">Accomplished cases</string>
+    <string name="dash_acc_subtitle">Cases approved by an attending</string>
+    <string name="dash_acc_empty">No approved cases yet. These charts fill in as logs get approved.</string>
+    <string name="dash_proc_title">By procedure</string>
+    <string name="dash_proc_subtitle_fmt">Top %1$d procedures</string>
+    <string name="dash_proc_chart_cd">Bar chart of approved cases by procedure</string>
+    <string name="dash_role_title">By role in the procedure</string>
+    <string name="dash_role_center_fmt">%1$d\napproved</string>
+    <string name="dash_role_chart_cd">Donut chart of approved cases by role</string>
+    <string name="dash_complexity_title">By complexity</string>
+    <string name="dash_routine">Routine</string>
+    <string name="dash_complex">Complex</string>
+
+    <string name="dash_trend_title">Monthly activity</string>
+    <string name="dash_trend_subtitle">Cases logged in the last 6 months, any status</string>
+    <string name="dash_trend_empty">No cases logged in the last 6 months.</string>
+    <string name="dash_trend_chart_cd">Line chart of cases logged per month</string>
+
+    <string name="dash_pending_title">Awaiting review</string>
+    <string name="dash_pending_empty">Nothing is waiting for review.</string>
+    <string name="dash_revision_title">For revision</string>
+    <string name="dash_revision_empty">No cases need revision.</string>
+    <string name="dash_section_count_fmt">%1$s (%2$d)</string>
+    <string name="dash_see_all">See all</string>
+</resources>
