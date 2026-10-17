@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Patient Case Log – New / Edit (owner: Estrella). Names start with form_. -->
+<resources>
+    <string name="form_title_new">New Case Log</string>
+    <string name="form_title_edit">Edit Case Log</string>
+
+    <!-- Sections -->
+    <string name="form_section_case">Case</string>
+    <string name="form_section_patient">Patient</string>
+    <string name="form_section_admission">Admission</string>
+    <string name="form_section_clinical">Clinical details</string>
+    <string name="form_section_role">Your role</string>
+
+    <!-- Revision banner (edit of a flagged case) -->
+    <string name="form_revision_title">Revision requested</string>
+    <string name="form_revision_remarks_fmt">%1$s\n— %2$s, %3$s</string>
+
+    <!-- Case -->
+    <string name="form_hint_case_number">Case number</string>
+    <string name="form_help_case_number">The first resident to log a case number owns it.</string>
+    <string name="form_help_case_number_locked">The case number cannot be changed.</string>
+    <string name="form_category">Category</string>
+    <string name="form_category_wait">Set automatically once you choose a procedure.</string>
+    <string name="form_category_auto">Set automatically from the procedure.</string>
+    <string name="form_category_pick">This procedure is not on the list. Choose OB or GYN.</string>
+    <string name="form_category_ob">OB</string>
+    <string name="form_category_gyn">GYN</string>
+    <string name="form_hint_rotation">Rotation</string>
+
+    <!-- Patient -->
+    <string name="form_hint_patient_name">Patient name</string>
+    <string name="form_help_patient_name">Only visible to you</string>
+    <string name="form_hint_age">Age</string>
+    <string name="form_hint_gravidity">Gravidity</string>
+    <string name="form_hint_parity">Parity</string>
+    <string name="form_tpal_label">TPAL: Term · Preterm · Abortion · Living</string>
+    <string name="form_hint_t">T</string>
+    <string name="form_hint_p">P</string>
+    <string name="form_hint_a">A</string>
+    <string name="form_hint_l">L</string>
+    <string name="form_tpal_warning">Check the TPAL: T + P should equal the parity, and T + P + A the gravidity (or gravidity minus the current pregnancy). You can still save.</string>
+
+    <!-- Admission -->
+    <string name="form_hint_admitted">Date admitted</string>
+    <string name="form_hint_discharged">Date discharged (optional)</string>
+    <string name="form_help_discharged">Leave empty if the patient is still admitted.</string>
+    <string name="form_pick_date_cd">Pick a date</string>
+    <string name="form_clear_date_cd">Clear the date</string>
+    <string name="form_picker_admitted">Date admitted</string>
+    <string name="form_picker_discharged">Date discharged</string>
+    <string name="form_picker_procedure">Procedure date</string>
+
+    <!-- Clinical -->
+    <string name="form_hint_diagnosis">Diagnosis</string>
+    <string name="form_hint_indication">Indication</string>
+    <string name="form_hint_procedure">Procedure</string>
+    <string name="form_hint_procedure_date">Procedure date</string>
+    <string name="form_hint_anesthesia">Anesthesia</string>
+    <string name="form_hint_outcome">Histopathology / outcome</string>
+    <string name="form_help_outcome">Leave empty if histopathology is pending. The log will show as incomplete until you fill it in.</string>
+    <string name="form_hint_other">Please specify</string>
+
+    <!-- Role -->
+    <string name="form_hint_role">Role in the procedure</string>
+
+    <!-- Buttons and messages -->
+    <string name="form_save_new">Save case log</string>
+    <string name="form_save_edit">Save changes</string>
+    <string name="form_save_resubmit">Resubmit for review</string>
+    <string name="form_saved_new">Case logged. It is now waiting for review.</string>
+    <string name="form_saved_edit">Changes saved.</string>
+    <string name="form_saved_resubmit">Revision sent for review.</string>
+    <string name="form_no_changes">Nothing has changed yet.</string>
+    <string name="form_fix_errors">Please check the highlighted fields.</string>
+    <string name="form_error_not_editable">This case can no longer be edited.</string>
+    <string name="form_error_not_resident">Only residents can log cases.</string>
+    <string name="form_discard_title">Discard changes?</string>
+    <string name="form_discard_message">You have unsaved changes on this form.</string>
+    <string name="form_discard_confirm">Discard</string>
+    <string name="form_discard_keep">Keep editing</string>
+
+    <!-- Field errors -->
+    <string name="form_error_required">Required</string>
+    <string name="form_error_specify">Please specify</string>
+    <string name="form_error_number">Enter a whole number</string>
+    <string name="form_error_age">Age must be between 10 and 70</string>
+    <string name="form_error_count">Enter a number from 0 to 20</string>
+    <string name="form_error_parity">Parity cannot be higher than gravidity</string>
+    <string name="form_error_case_format">Use letters, numbers, - or / only</string>
+    <string name="form_error_date_format">Pick a valid date</string>
+    <string name="form_error_future">The date cannot be in the future</string>
+    <string name="form_error_discharge_before">Discharge cannot be before admission</string>
+    <string name="form_error_procedure_before">Procedure date is before admission</string>
+    <string name="form_error_procedure_after">Procedure date is after discharge</string>
+    <string name="form_error_case_claimed">Case already claimed by another resident</string>
+    <string name="form_error_case_mine">You already logged this case</string>
+    <string name="form_error_category">Choose OB or GYN</string>
+</resources>

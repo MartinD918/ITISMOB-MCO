@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One procedure in the Export preview; tap to expand roles and complexity (owner: Sanson) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:animateLayoutChanges="true"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/mv_surface_variant" />
+
+    <LinearLayout
+        android:id="@+id/procedureRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="52dp"
+        android:orientation="horizontal"
+        android:paddingVertical="8dp">
+
+        <TextView
+            android:id="@+id/procedureTv"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="@color/mv_text"
+            tools:text="Primary Cesarean Section" />
+
+        <TextView
+            android:id="@+id/totalTv"
+            style="@style/MedVault.Badge"
+            android:backgroundTint="@color/mv_primary_container"
+            android:minWidth="36dp"
+            android:gravity="center"
+            android:textColor="@color/mv_on_primary_container"
+            tools:text="12" />
+
+        <ImageView
+            android:id="@+id/chevronIv"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="6dp"
+            android:contentDescription="@null"
+            android:rotation="90"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/mv_text_muted" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/detailLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/rolesTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="2dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/mv_text_muted"
+            tools:text="Primary Surgeon 6\nFirst Assist 4\nSecond Assist 2" />
+
+        <TextView
+            android:id="@+id/complexityTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/mv_secondary"
+            tools:text="Routine 8 · Complex 3 · Not yet tagged 1" />
+    </LinearLayout>
+</LinearLayout>

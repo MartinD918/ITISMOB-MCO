@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications & Reminders (owner: Sanson) -->
+<resources>
+    <string name="notif_filter_all">All</string>
+    <string name="notif_filter_unread_fmt">Unread (%1$d)</string>
+    <string name="notif_mark_all">Mark all as read</string>
+    <string name="notif_marked_all">All notifications marked as read</string>
+    <string name="notif_section_new">New</string>
+    <string name="notif_section_earlier">Earlier</string>
+    <string name="notif_empty_title">You\'re all caught up</string>
+    <string name="notif_empty_body">Reminders about incomplete logs, review results and evaluation dates will show up here.</string>
+    <string name="notif_empty_unread">No unread notifications.</string>
+    <string name="notif_unread_dot">Unread</string>
+    <string name="notif_case_gone">That case could not be found.</string>
+</resources>

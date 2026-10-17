@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Attending Dashboard (owner: Estrella). Sections are filled in code (AttendingDashboardFragment). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mv_background">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/dashScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/welcomeTv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_marginTop="4dp"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="@color/mv_text"
+                android:textStyle="bold"
+                tools:text="Welcome, Dr. Roberto Cruz" />
+
+            <TextView
+                android:id="@+id/overviewTv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/mv_text_muted"
+                tools:text="Overview of your 4 residents" />
+
+            <include
+                android:id="@+id/emptyState"
+                layout="@layout/view_att_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="48dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/contentLl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 1. Stat tiles -->
+                <TextView
+                    style="@style/AttSectionHeading"
+                    android:text="@string/att_dash_section_review" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/reviewedTile"
+                        layout="@layout/item_att_stat_tile"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/approvedTile"
+                        layout="@layout/item_att_stat_tile"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/flaggedTile"
+                        layout="@layout/item_att_stat_tile"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/pendingTile"
+                        layout="@layout/item_att_stat_tile"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <!-- 2. Bar graph -->
+                <TextView
+                    style="@style/AttSectionHeading"
+                    android:text="@string/att_bar_title" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/att_bar_subtitle"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/mv_text_muted" />
+
+                        <com.github.mikephil.charting.charts.BarChart
+                            android:id="@+id/casesBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="240dp"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 3. Pie slideshow -->
+                <TextView
+                    style="@style/AttSectionHeading"
+                    android:text="@string/att_pie_title" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingBottom="12dp"
+                        android:paddingTop="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="16dp"
+                            android:text="@string/att_pie_subtitle"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/mv_text_muted" />
+
+                        <androidx.viewpager2.widget.ViewPager2
+                            android:id="@+id/piePager"
+                            android:layout_width="match_parent"
+                            android:layout_height="360dp" />
+
+                        <LinearLayout
+                            android:id="@+id/pieDotsLl"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center"
+                            android:orientation="horizontal" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 4. Resident progress table -->
+                <TextView
+                    style="@style/AttSectionHeading"
+                    android:text="@string/att_progress_title" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp"
+                            android:text="@string/att_progress_subtitle"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/mv_text_muted" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/att_bg_section_header"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="8dp">
+
+                            <TextView
+                                style="@style/MedVault.Label"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:text="@string/att_progress_col_resident"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                style="@style/MedVault.Label"
+                                android:layout_width="44dp"
+                                android:gravity="center"
+                                android:text="@string/att_progress_col_year"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                style="@style/MedVault.Label"
+                                android:layout_width="96dp"
+                                android:gravity="center"
+                                android:text="@string/att_progress_col_done"
+                                android:textStyle="bold" />
+
+                            <View
+                                android:layout_width="24dp"
+                                android:layout_height="1dp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/progressTableLl"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 5. Workload distribution -->
+                <TextView
+                    style="@style/AttSectionHeading"
+                    android:text="@string/att_workload_title" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/att_workload_subtitle"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/mv_text_muted" />
+
+                        <LinearLayout
+                            android:id="@+id/workloadLl"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="vertical" />
+
+                        <TextView
+                            android:id="@+id/workloadNoteTv"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/mv_text_muted" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

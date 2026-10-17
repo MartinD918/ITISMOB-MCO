@@ -1,0 +1,137 @@
+package com.itismob.s01.dumpit.theodore.mco2.data;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+/**
+ * The on-device SQLite database. Every screen goes through a repository
+ * (UserRepository, CaseRepository, ...) instead of using this class directly.
+ * When Firebase arrives, the repositories sync these tables with Firestore —
+ * except {@code cases.patient_name}, which never leaves the device (Data Privacy Act).
+ */
+public class DbHelper extends SQLiteOpenHelper {
+
+    private static final String DB_NAME = "medvault.db";
+    private static final int DB_VERSION = 1;
+
+    public static final String T_USERS = "users";
+    public static final String T_CASES = "cases";
+    public static final String T_EDITS = "case_edits";
+    public static final String T_NOTIFS = "notifications";
+    public static final String T_REFERENCE = "reference_items";
+    public static final String T_REQUIREMENTS = "requirements";
+
+    private static DbHelper instance;
+
+    /** One shared helper for the whole app. */
+    public static synchronized DbHelper getInstance(Context context) {
+        if (instance == null) {
+            instance = new DbHelper(context.getApplicationContext());
+        }
+        return instance;
+    }
+
+    private DbHelper(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE " + T_USERS + " ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + "email TEXT NOT NULL UNIQUE,"
+                + "password TEXT NOT NULL,"
+                + "role TEXT NOT NULL,"
+                + "first_name TEXT NOT NULL,"
+                + "last_name TEXT NOT NULL,"
+                + "active INTEGER NOT NULL DEFAULT 1,"
+                + "specialty TEXT DEFAULT '',"
+                + "medical_school TEXT DEFAULT '',"
+                + "residency_training TEXT DEFAULT '',"
+                + "photo_uri TEXT DEFAULT '',"
+                + "certifications TEXT DEFAULT '',"
+                + "year_level INTEGER DEFAULT 0,"
+                + "attending_id INTEGER DEFAULT 0,"
+                + "rotation TEXT DEFAULT '',"
+                + "sub_specialty TEXT DEFAULT '',"
+                + "years_experience INTEGER DEFAULT 0,"
+                + "hospital_affiliations TEXT DEFAULT '',"
+                + "fellowship_training TEXT DEFAULT '')");
+
+        db.execSQL("CREATE TABLE " + T_CASES + " ("
+                + "case_number TEXT PRIMARY KEY,"
+                + "resident_id INTEGER NOT NULL,"
+                + "patient_name TEXT DEFAULT '',"
+                + "date_admitted TEXT DEFAULT '',"
+                + "date_discharged TEXT DEFAULT '',"
+                + "patient_age INTEGER DEFAULT 0,"
+                + "gravidity INTEGER DEFAULT 0,"
+                + "parity INTEGER DEFAULT 0,"
+                + "tpal TEXT DEFAULT '',"
+                + "category TEXT DEFAULT 'OB',"
+                + "diagnosis TEXT DEFAULT '',"
+                + "indication TEXT DEFAULT '',"
+                + "procedure_name TEXT DEFAULT '',"
+                + "procedure_date TEXT DEFAULT '',"
+                + "anesthesia TEXT DEFAULT '',"
+                + "outcome TEXT DEFAULT '',"
+                + "resident_role TEXT DEFAULT '',"
+                + "rotation TEXT DEFAULT '',"
+                + "status TEXT NOT NULL DEFAULT 'PENDING',"
+                + "complexity TEXT DEFAULT '',"
+                + "remarks TEXT DEFAULT '',"
+                + "reviewer_id INTEGER DEFAULT 0,"
+                + "date_reviewed TEXT DEFAULT '',"
+                + "created_at INTEGER DEFAULT 0,"
+                + "updated_at INTEGER DEFAULT 0)");
+
+        db.execSQL("CREATE TABLE " + T_EDITS + " ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + "case_number TEXT NOT NULL,"
+                + "field TEXT NOT NULL,"
+                + "old_value TEXT,"
+                + "new_value TEXT,"
+                + "edited_at INTEGER NOT NULL,"
+                + "editor_id INTEGER NOT NULL)");
+
+        db.execSQL("CREATE TABLE " + T_NOTIFS + " ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + "user_id INTEGER NOT NULL,"
+                + "type TEXT NOT NULL,"
+                + "title TEXT NOT NULL,"
+                + "message TEXT NOT NULL,"
+                + "case_number TEXT DEFAULT '',"
+                + "dedup_key TEXT DEFAULT '',"
+                + "created_at INTEGER NOT NULL,"
+                + "is_read INTEGER NOT NULL DEFAULT 0)");
+
+        db.execSQL("CREATE TABLE " + T_REFERENCE + " ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + "list_name TEXT NOT NULL,"
+                + "value TEXT NOT NULL,"
+                + "extra TEXT DEFAULT '',"
+                + "position INTEGER NOT NULL)");
+
+        db.execSQL("CREATE TABLE " + T_REQUIREMENTS + " ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + "year_level INTEGER NOT NULL,"
+                + "procedure_name TEXT NOT NULL,"
+                + "minimum INTEGER NOT NULL)");
+
+        db.execSQL("CREATE INDEX idx_cases_resident ON " + T_CASES + "(resident_id)");
+        db.execSQL("CREATE INDEX idx_notifs_user ON " + T_NOTIFS + "(user_id)");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // Prototype: sample data only, so rebuild from scratch.
+        db.execSQL("DROP TABLE IF EXISTS " + T_USERS);
+        db.execSQL("DROP TABLE IF EXISTS " + T_CASES);
+        db.execSQL("DROP TABLE IF EXISTS " + T_EDITS);
+        db.execSQL("DROP TABLE IF EXISTS " + T_NOTIFS);
+        db.execSQL("DROP TABLE IF EXISTS " + T_REFERENCE);
+        db.execSQL("DROP TABLE IF EXISTS " + T_REQUIREMENTS);
+        onCreate(db);
+    }
+}

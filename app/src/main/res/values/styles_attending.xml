@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared look for the attending / review / profile / admin screens (new file so no theme edits). -->
+<resources>
+    <!-- Circle crop for profile pictures. -->
+    <style name="AttCircle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Card heading used inside section cards. -->
+    <style name="AttCardTitle" parent="MedVault.SectionTitle">
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <!-- Screen section heading that sits between cards. -->
+    <style name="AttSectionHeading" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:layout_marginHorizontal">4dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">@color/mv_text</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Dropdown (exposed menu) text field. -->
+    <style name="AttDropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+    </style>
+
+    <style name="AttField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+    </style>
+</resources>

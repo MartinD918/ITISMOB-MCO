@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Case Search & Filter + Results (owners: Dumpit, Estrella, Navato). Names start with csearch_. -->
+<resources>
+    <string name="csearch_title_resident">Search My Cases</string>
+    <string name="csearch_title_staff">Search Cases</string>
+    <string name="csearch_query_hint">Case number, diagnosis or procedure</string>
+    <string name="csearch_filters">Filters</string>
+    <string name="csearch_filters_count_fmt">Filters (%1$d)</string>
+    <string name="csearch_clear_filters">Clear filters</string>
+    <plurals name="csearch_results">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <string name="csearch_empty_no_cases">There are no cases to search yet.</string>
+    <string name="csearch_empty_no_match">No cases match your search.\nTry fewer filters or a different word.</string>
+
+    <!-- Filter sheet -->
+    <string name="csearch_sheet_title">Filter cases</string>
+    <string name="csearch_any">Any</string>
+    <string name="csearch_date_range">Date of procedure</string>
+    <string name="csearch_pick_range_cd">Pick a date range</string>
+    <string name="csearch_clear_range_cd">Clear the date range</string>
+    <string name="csearch_range_picker_title">Date of procedure</string>
+    <string name="csearch_range_fmt">%1$s – %2$s</string>
+    <string name="csearch_range_from_fmt">From %1$s</string>
+    <string name="csearch_range_to_fmt">Until %1$s</string>
+    <string name="csearch_rotation">Rotation</string>
+    <string name="csearch_role">Role in procedure</string>
+    <string name="csearch_complexity">Complexity</string>
+    <string name="csearch_category">OB or GYN</string>
+    <string name="csearch_ob">OB</string>
+    <string name="csearch_gyn">GYN</string>
+    <string name="csearch_resident">Resident assigned</string>
+    <string name="csearch_all_residents">All residents</string>
+    <string name="csearch_include_all">Include residents I do not supervise</string>
+    <string name="csearch_age">Patient age</string>
+    <string name="csearch_age_under20">Under 20</string>
+    <string name="csearch_age_20_34">20–34</string>
+    <string name="csearch_age_35_49">35–49</string>
+    <string name="csearch_age_50_plus">50+</string>
+    <string name="csearch_status">Case status</string>
+    <string name="csearch_apply">Show results</string>
+    <string name="csearch_close_chip_cd">Remove filter</string>
+</resources>

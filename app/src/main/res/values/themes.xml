@@ -1,9 +1,74 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MCO2" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- MedVault theme: Material 3, light only, HCI palette. -->
+    <style name="Base.Theme.MCO2" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/mv_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/mv_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/mv_on_primary_container</item>
+        <item name="colorSecondary">@color/mv_secondary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/mv_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/mv_on_secondary_container</item>
+        <item name="colorTertiary">@color/mv_accent</item>
+        <item name="colorError">@color/mv_accent</item>
+        <item name="android:colorBackground">@color/mv_background</item>
+        <item name="colorSurface">@color/mv_surface</item>
+        <item name="colorOnSurface">@color/mv_text</item>
+        <item name="colorOnSurfaceVariant">@color/mv_text_muted</item>
+        <item name="colorSurfaceVariant">@color/mv_surface_variant</item>
+        <item name="colorSurfaceContainer">@color/mv_surface_variant</item>
+        <item name="colorSurfaceContainerLow">@color/mv_surface</item>
+        <item name="colorOutline">@color/mv_outline</item>
+        <item name="materialCardViewStyle">@style/Widget.MedVault.Card</item>
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
     </style>
 
     <style name="Theme.MCO2" parent="Base.Theme.MCO2" />
+
+    <style name="Widget.MedVault.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/mv_surface</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">1dp</item>
+    </style>
+
+    <!-- Toolbar used at the top of every screen. -->
+    <style name="Widget.MedVault.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/mv_primary</item>
+        <item name="titleTextColor">@color/white</item>
+        <item name="subtitleTextColor">@color/mv_primary_container</item>
+        <item name="navigationIconTint">@color/white</item>
+        <item name="android:theme">@style/ThemeOverlay.MedVault.Toolbar</item>
+    </style>
+
+    <style name="ThemeOverlay.MedVault.Toolbar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@color/white</item>
+    </style>
+
+    <!-- Small rounded label: case status, complexity, role chips. -->
+    <style name="MedVault.Badge" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/bg_badge</item>
+    </style>
+
+    <style name="MedVault.SectionTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">@color/mv_text</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MedVault.Label" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
+        <item name="android:textColor">@color/mv_text_muted</item>
+    </style>
 </resources>

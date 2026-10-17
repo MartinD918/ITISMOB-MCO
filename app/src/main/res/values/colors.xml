@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- MedVault palette, taken from the group's ITISHCI mockups:
+     blue-green / turquoise base, solid green primary buttons, red accent. -->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="mv_primary">#0E8C73</color>            <!-- green primary buttons -->
+    <color name="mv_primary_dark">#0A6B58</color>
+    <color name="mv_primary_container">#CDEFE6</color>
+    <color name="mv_on_primary_container">#00382D</color>
+    <color name="mv_secondary">#13839A</color>          <!-- turquoise -->
+    <color name="mv_secondary_container">#D2F0F5</color>
+    <color name="mv_on_secondary_container">#003640</color>
+    <color name="mv_accent">#D64545</color>             <!-- red accent -->
+    <color name="mv_background">#F3F8F7</color>
+    <color name="mv_surface">#FFFFFF</color>
+    <color name="mv_surface_variant">#E3EEEC</color>
+    <color name="mv_outline">#B5C9C5</color>
+    <color name="mv_text">#17302B</color>
+    <color name="mv_text_muted">#5B716C</color>
+    <color name="mv_unread_bg">#EAF6F2</color>
+
+    <!-- Case status badges -->
+    <color name="status_pending">#B26A00</color>
+    <color name="status_pending_bg">#FFF1D6</color>
+    <color name="status_approved">#1B7F3B</color>
+    <color name="status_approved_bg">#DDF5E4</color>
+    <color name="status_flagged">#C62828</color>
+    <color name="status_flagged_bg">#FDE2E2</color>
+
+    <!-- Chart series (dashboards) -->
+    <color name="chart_1">#0E8C73</color>
+    <color name="chart_2">#13839A</color>
+    <color name="chart_3">#E0A100</color>
+    <color name="chart_4">#D64545</color>
+    <color name="chart_5">#6B5BB5</color>
+    <color name="chart_6">#5B716C</color>
 </resources>

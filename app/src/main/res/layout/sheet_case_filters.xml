@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filter sheet of Case Search (owners: Dumpit, Estrella). The staff-only part is hidden for residents. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/MedVault.SectionTitle"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp"
+        android:text="@string/csearch_sheet_title"
+        android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/sheetDateTil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/csearch_date_range"
+                app:endIconContentDescription="@string/csearch_pick_range_cd"
+                app:endIconDrawable="@drawable/ic_event"
+                app:endIconMode="custom">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/sheetDateEt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/sheetRotationTil"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/csearch_rotation">
+
+                <AutoCompleteTextView
+                    android:id="@+id/sheetRotationAct"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/sheetRoleTil"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/csearch_role">
+
+                <AutoCompleteTextView
+                    android:id="@+id/sheetRoleAct"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                style="@style/MedVault.Label"
+                android:layout_marginTop="16dp"
+                android:text="@string/csearch_complexity" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/sheetComplexityCg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetComplexityAny"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_any" android:checked="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetComplexityRoutine"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/complexity_routine" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetComplexityComplex"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/complexity_complex" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <TextView
+                style="@style/MedVault.Label"
+                android:layout_marginTop="16dp"
+                android:text="@string/csearch_category" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/sheetCategoryCg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetCategoryAny"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_any" android:checked="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetCategoryOb"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_ob" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetCategoryGyn"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_gyn" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Attending and admin only -->
+            <LinearLayout
+                android:id="@+id/sheetStaffGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/sheetResidentTil"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/csearch_resident">
+
+                <AutoCompleteTextView
+                    android:id="@+id/sheetResidentAct"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/sheetIncludeAllSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/csearch_include_all" />
+
+            <TextView
+                style="@style/MedVault.Label"
+                android:layout_marginTop="16dp"
+                android:text="@string/csearch_age" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/sheetAgeCg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetAgeAny"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_any" android:checked="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetAgeUnder20"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_age_under20" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetAge2034"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_age_20_34" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetAge3549"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_age_35_49" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetAge50"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_age_50_plus" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <TextView
+                style="@style/MedVault.Label"
+                android:layout_marginTop="16dp"
+                android:text="@string/csearch_status" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/sheetStatusCg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetStatusAny"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/csearch_any" android:checked="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetStatusPending"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_pending" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetStatusApproved"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_approved" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sheetStatusFlagged"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_flagged" />
+            </com.google.android.material.chip.ChipGroup>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheetClearBtn"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/csearch_clear_filters" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheetApplyBtn"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="@string/csearch_apply" />
+    </LinearLayout>
+</LinearLayout>

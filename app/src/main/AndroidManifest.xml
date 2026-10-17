@@ -11,17 +11,51 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MCO2">
+
+        <!-- Log-In is the entry point; it skips itself when a session is remembered. -->
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.auth.LoginActivity"
             android:exported="true"
-            android:theme="@style/Theme.MCO2"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Home host with the Universal Task Bar -->
+        <activity android:name=".MainActivity" />
+
+        <!-- Cases -->
+        <activity android:name=".ui.cases.CaseFormActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.cases.CaseDetailActivity" />
+        <activity android:name=".ui.cases.CaseSearchActivity" android:windowSoftInputMode="adjustResize" />
+
+        <!-- Attending -->
+        <activity android:name=".ui.review.CaseReviewActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.attending.ResidentDetailActivity" />
+        <activity android:name=".ui.search.ResidentSearchActivity" android:windowSoftInputMode="adjustResize" />
+
+        <!-- Profile -->
+        <activity android:name=".ui.profile.EditProfileActivity" android:windowSoftInputMode="adjustResize" />
+
+        <!-- Admin -->
+        <activity android:name=".ui.admin.AddAccountActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.admin.EditUserActivity" />
+
+        <!-- Export -->
+        <activity android:name=".ui.export.ExportSummaryActivity" />
+
+        <!-- Lets the share sheet read exported PDF/CSV files from the app's cache. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>

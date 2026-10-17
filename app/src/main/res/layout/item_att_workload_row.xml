@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One resident in a workload comparison: name, cases vs year-level average, verdict pill. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="8dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/workNameTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="@color/mv_text"
+            android:textStyle="bold"
+            tools:text="Dr. Elara De Guzman" />
+
+        <TextView
+            android:id="@+id/workDetailTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@color/mv_text_muted"
+            tools:text="Year 2 · 34 cases · year average 28.5" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/workPillTv"
+        style="@style/MedVault.Badge"
+        android:layout_marginStart="8dp"
+        tools:text="Above average" />
+</LinearLayout>
