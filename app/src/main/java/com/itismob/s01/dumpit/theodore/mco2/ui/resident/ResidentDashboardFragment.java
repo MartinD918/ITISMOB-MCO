@@ -399,7 +399,7 @@ public class ResidentDashboardFragment extends Fragment {
         set.setCircleColor(color(R.color.chart_1));
         set.setCircleRadius(4f);
         set.setCircleHoleColor(Color.WHITE);
-        set.setMode(LineDataSet.Mode.CUBIC_BEZIER);
+        set.setMode(LineDataSet.Mode.LINEAR);   // straight lines: curves overshoot real counts
         set.setDrawFilled(true);
         set.setFillColor(color(R.color.chart_1));
         set.setFillAlpha(40);
