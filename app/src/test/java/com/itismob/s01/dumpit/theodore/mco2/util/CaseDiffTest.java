@@ -48,6 +48,21 @@ public class CaseDiffTest {
     }
 
     @Test
+    public void patientNameChangeIsRecordedWithoutTheNames() {
+        PatientCase before = base();
+        before.setPatientName("Maria Santos");
+        PatientCase after = base();
+        after.setPatientName("Maria Santos-Reyes");
+
+        List<CaseEdit> edits = CaseDiff.diff(before, after, 1000L, 7L);
+
+        assertEquals(1, edits.size());
+        assertEquals("Patient Name", edits.get(0).getField());
+        assertEquals(CaseDiff.HIDDEN, edits.get(0).getOldValue());
+        assertEquals(CaseDiff.HIDDEN, edits.get(0).getNewValue());
+    }
+
+    @Test
     public void reviewFieldsAreNotPartOfTheResidentEditHistory() {
         PatientCase after = base();
         after.setStatus(PatientCase.STATUS_APPROVED);

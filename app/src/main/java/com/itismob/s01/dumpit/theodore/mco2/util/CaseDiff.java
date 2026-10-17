@@ -9,9 +9,13 @@ import java.util.List;
 /**
  * Works out the edit history entries for a resident's edit: one {@link CaseEdit} per
  * field whose value changed, in form order. Review fields (status, complexity, remarks)
- * are the attending's and are not part of this history.
+ * are the attending's and are not part of this history. A patient-name edit is logged
+ * without the names themselves (Data Privacy Act).
  */
 public final class CaseDiff {
+
+    /** Stored instead of patient names: the history syncs to the server, the name must not. */
+    public static final String HIDDEN = "(private)";
 
     private CaseDiff() { }
 
@@ -38,9 +42,12 @@ public final class CaseDiff {
         for (String[] f : fields) {
             String oldValue = f[1] == null ? "" : f[1];
             String newValue = f[2] == null ? "" : f[2];
-            if (!oldValue.equals(newValue)) {
-                edits.add(new CaseEdit(before.getCaseNumber(), f[0], oldValue, newValue, editedAt, editorId));
+            if (oldValue.equals(newValue)) continue;
+            if (f == fields[0]) {          // patient name: record that it changed, never the names
+                oldValue = HIDDEN;
+                newValue = HIDDEN;
             }
+            edits.add(new CaseEdit(before.getCaseNumber(), f[0], oldValue, newValue, editedAt, editorId));
         }
         return edits;
     }
