@@ -8,4 +8,56 @@
     <string name="cases_empty_other">No cases have been logged yet.</string>
     <string name="cases_empty_filtered_fmt">No cases with status \"%1$s\".</string>
     <string name="cases_log_first">Log a case</string>
+
+    <!-- Case Details + Edit History (Estrella) -->
+    <string name="cases_detail_title">Case Details</string>
+    <string name="cases_not_found">This case could not be found.</string>
+    <string name="cases_section_case">Case</string>
+    <string name="cases_section_patient">Patient</string>
+    <string name="cases_section_admission">Admission</string>
+    <string name="cases_section_clinical">Clinical details</string>
+    <string name="cases_section_history">Edit history</string>
+
+    <string name="cases_row_resident">Resident</string>
+    <string name="cases_row_logged">Logged on</string>
+    <string name="cases_row_category">Category</string>
+    <string name="cases_row_rotation">Rotation</string>
+    <string name="cases_row_role">Role in procedure</string>
+    <string name="cases_row_patient_name">Patient name</string>
+    <string name="cases_row_age">Age</string>
+    <string name="cases_row_gravidity">Gravidity</string>
+    <string name="cases_row_parity">Parity</string>
+    <string name="cases_row_tpal">TPAL</string>
+    <string name="cases_row_admitted">Date admitted</string>
+    <string name="cases_row_discharged">Date discharged</string>
+    <string name="cases_row_stay">Length of stay</string>
+    <string name="cases_row_diagnosis">Diagnosis</string>
+    <string name="cases_row_indication">Indication</string>
+    <string name="cases_row_procedure">Procedure</string>
+    <string name="cases_row_procedure_date">Procedure date</string>
+    <string name="cases_row_anesthesia">Anesthesia</string>
+    <string name="cases_row_outcome">Histopathology / outcome</string>
+
+    <string name="cases_category_ob">Obstetrics (OB)</string>
+    <string name="cases_category_gyn">Gynecology (GYN)</string>
+    <string name="cases_not_discharged">Not yet discharged</string>
+    <plurals name="cases_stay">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="cases_outcome_pending">Histopathology pending (log is incomplete)</string>
+    <string name="cases_patient_hidden">The patient\'s name is only visible to the resident who logged this case.</string>
+
+    <string name="cases_remarks_flagged_title">Needs revision</string>
+    <string name="cases_remarks_approved_title">Approved</string>
+    <string name="cases_remarks_none">No remarks.</string>
+    <string name="cases_reviewed_fmt">Reviewed by %1$s · %2$s</string>
+
+    <string name="cases_history_empty">No edits yet.</string>
+    <string name="cases_history_change_fmt">%1$s → %2$s</string>
+    <string name="cases_history_empty_value">(empty)</string>
+    <string name="cases_history_hidden">(hidden)</string>
+
+    <string name="cases_action_edit">Edit case</string>
+    <string name="cases_action_review">Review case</string>
 </resources>
