@@ -1,0 +1,30 @@
+# MedVault
+
+Patient case log and training progress tracker for PGH OB-GYN residents.
+ITISMOB (Mobile Development) group project — Chiuten, Dumpit, Estrella, Navato, Sanson.
+
+## Run it
+Open in Android Studio and run the `app` configuration, or from a terminal:
+`./gradlew installDebug`. The app starts at Log-In.
+
+Prototype demo accounts (password `medvault123`; tap the chips on the login screen):
+
+| Role | Email |
+|---|---|
+| Resident | elara.deguzman@pgh.ph |
+| Attending | roberto.cruz@pgh.ph |
+| Admin | admin@pgh.ph |
+
+All patient data is **sample data** generated on first launch (no real patients).
+
+## How it is built
+- Java + XML views, Material 3. Bottom tabs are Fragments in `MainActivity`; other screens are Activities.
+- SQLite (`data/DbHelper`) behind repositories; login session in SharedPreferences.
+- Dropdown lists and board minimums come from `assets/reference_lists.json` (stands in for the HTTPS download).
+- Charts: [MPAndroidChart](https://github.com/PhilJay/MPAndroidChart).
+- See `AGENTS.md` for screen ownership and team rules.
+
+## AI use disclosure
+Parts of this project were built with the help of Claude Code (Anthropic) under the
+direction of a group member, per the course GenAI policy. Every change is listed in
+`CHANGELOG.md`; generated code is reviewed and tested by the group.

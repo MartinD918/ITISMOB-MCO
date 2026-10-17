@@ -1,0 +1,5 @@
+{
+  "mode": "fast",
+  "note": "Fast mode: no GSD phase loop. STATE.md checklist drives the work.",
+  "git": { "branching_strategy": "feature-branch", "base": "master" }
+}

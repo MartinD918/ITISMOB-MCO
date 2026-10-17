@@ -19,8 +19,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // MPAndroidChart (dashboards) is published on JitPack
+        maven { url = uri("https://jitpack.io") }
     }
 }
 
-rootProject.name = "MCO2"
+rootProject.name = "MedVault"
 include(":app")

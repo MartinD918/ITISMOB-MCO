@@ -1,92 +1,184 @@
 package com.itismob.s01.dumpit.theodore.mco2;
 
+import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
-
-import com.google.android.material.snackbar.Snackbar;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.navigation.NavController;
-import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
-import androidx.navigation.fragment.NavHostFragment;
-
-import com.itismob.s01.dumpit.theodore.mco2.databinding.ActivityMainBinding;
-
 import android.view.Menu;
 import android.view.MenuItem;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.badge.BadgeDrawable;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.itismob.s01.dumpit.theodore.mco2.data.NotificationRepository;
+import com.itismob.s01.dumpit.theodore.mco2.data.SessionManager;
+import com.itismob.s01.dumpit.theodore.mco2.data.UserRepository;
+import com.itismob.s01.dumpit.theodore.mco2.model.User;
+import com.itismob.s01.dumpit.theodore.mco2.ui.admin.AdminDashboardFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.admin.UserManagementFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.attending.AttendingDashboardFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.attending.ResidentListFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.auth.LoginActivity;
+import com.itismob.s01.dumpit.theodore.mco2.ui.cases.CaseFormActivity;
+import com.itismob.s01.dumpit.theodore.mco2.ui.cases.CaseListFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.cases.CaseSearchActivity;
+import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
+import com.itismob.s01.dumpit.theodore.mco2.ui.export.ExportSummaryActivity;
+import com.itismob.s01.dumpit.theodore.mco2.ui.notifications.NotificationsFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.notifications.ReminderGenerator;
+import com.itismob.s01.dumpit.theodore.mco2.ui.profile.ProfileFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.resident.ResidentDashboardFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.review.ReviewQueueFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.search.ResidentSearchActivity;
+
+/**
+ * Home host for all three roles. Shows the Universal Task Bar (BottomNavigationView)
+ * for the logged-in role and swaps the matching tab Fragment into the container.
+ * "(+) New Log" is not a tab — it opens the case form.
+ */
 public class MainActivity extends AppCompatActivity {
 
-    private AppBarConfiguration appBarConfiguration;
+    private static final String STATE_TAB = "selected_tab";
+
+    private BottomNavigationView bottomNav;
+    private User user;
+    private int currentTab;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
 
-        ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-        setSupportActionBar(binding.toolbar);
-
-        NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.nav_host_fragment_content_main);
-
-        if (navHostFragment != null) {
-            NavController navController = navHostFragment.getNavController();
-
-            appBarConfiguration = new AppBarConfiguration.Builder(navController.getGraph()).build();
-            NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
+        // 1. Who is logged in? No session → back to login.
+        SessionManager session = new SessionManager(this);
+        user = session.isLoggedIn() ? new UserRepository(this).getUser(session.getUserId()) : null;
+        if (user == null || !user.isActive()) {
+            session.logout();
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
         }
 
-        binding.fab.setOnClickListener(
-                view -> Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAnchorView(R.id.fab)
-                        .setAction("Action", null).show()
-        );
+        UiUtils.enableEdgeToEdge(this);
+        setContentView(R.layout.activity_main);
+        UiUtils.setupScreen(this, getString(R.string.app_name), false);
+
+        // 2. Role-specific task bar.
+        bottomNav = findViewById(R.id.bottomNav);
+        bottomNav.inflateMenu(user.isAdmin() ? R.menu.menu_nav_admin
+                : user.isAttending() ? R.menu.menu_nav_attending : R.menu.menu_nav_resident);
+        bottomNav.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.nav_new_log) {
+                startActivity(new Intent(this, CaseFormActivity.class));
+                return false;               // stay on the current tab
+            }
+            showTab(item.getItemId());
+            return true;
+        });
+
+        // 3. Reminders (incomplete logs, evaluation dates) are refreshed on every app start.
+        ReminderGenerator.run(this, user);
+
+        int tab = savedInstanceState != null ? savedInstanceState.getInt(STATE_TAB, R.id.nav_dashboard) : R.id.nav_dashboard;
+        bottomNav.setSelectedItemId(tab);
+        if (currentTab == 0) showTab(tab);   // setSelectedItemId does not fire if already selected
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (bottomNav != null) refreshNotificationBadge();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(STATE_TAB, currentTab);
+    }
+
+    /** Switches the visible tab. Public so a tab can jump to another (e.g. dashboard → My Cases). */
+    public void showTab(int tabId) {
+        bottomNav.getMenu().findItem(tabId).setChecked(true);
+        currentTab = tabId;
+        Fragment fragment;
+        int title;
+        if (tabId == R.id.nav_my_cases) {
+            fragment = CaseListFragment.newInstance(user.getId());
+            title = R.string.title_my_cases;
+        } else if (tabId == R.id.nav_notifications) {
+            fragment = new NotificationsFragment();
+            title = R.string.title_notifications;
+        } else if (tabId == R.id.nav_profile) {
+            fragment = ProfileFragment.newInstance(user.getId());
+            title = R.string.title_profile;
+        } else if (tabId == R.id.nav_residents) {
+            fragment = new ResidentListFragment();
+            title = R.string.title_my_residents;
+        } else if (tabId == R.id.nav_review) {
+            fragment = new ReviewQueueFragment();
+            title = R.string.title_review_queue;
+        } else if (tabId == R.id.nav_users) {
+            fragment = new UserManagementFragment();
+            title = R.string.title_user_management;
+        } else if (user.isAdmin()) {
+            fragment = new AdminDashboardFragment();
+            title = R.string.title_admin_dashboard;
+        } else if (user.isAttending()) {
+            fragment = new AttendingDashboardFragment();
+            title = R.string.title_attending_dashboard;
+        } else {
+            fragment = ResidentDashboardFragment.newInstance(user.getId());
+            title = R.string.title_resident_dashboard;
+        }
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainer, fragment)
+                .commit();
+        if (getSupportActionBar() != null) getSupportActionBar().setTitle(title);
+        invalidateOptionsMenu();
+    }
+
+    /** Red count on the Alerts tab. Called on resume and by the Notifications page. */
+    public void refreshNotificationBadge() {
+        if (bottomNav.getMenu().findItem(R.id.nav_notifications) == null) return;
+        int unread = new NotificationRepository(this).getUnreadCount(user.getId());
+        if (unread > 0) {
+            BadgeDrawable badge = bottomNav.getOrCreateBadge(R.id.nav_notifications);
+            badge.setNumber(unread);
+            badge.setVisible(true);
+        } else {
+            bottomNav.removeBadge(R.id.nav_notifications);
+        }
+    }
+
+    // ---- toolbar ------------------------------------------------------------------------
+
+    @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        getMenuInflater().inflate(R.menu.menu_main, menu);
+        getMenuInflater().inflate(R.menu.menu_main_toolbar, menu);
         return true;
     }
 
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
-        int id = item.getItemId();
-
-        //noinspection SimplifiableIfStatement
-        if (id == R.id.action_settings) {
-            return true;
-        }
-
-        return super.onOptionsItemSelected(item);
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        // Search makes sense on case lists and the resident list only.
+        boolean searchable = currentTab == R.id.nav_my_cases || currentTab == R.id.nav_residents
+                || currentTab == R.id.nav_review;
+        menu.findItem(R.id.action_search).setVisible(searchable);
+        return super.onPrepareOptionsMenu(menu);
     }
 
     @Override
-    public boolean onSupportNavigateUp() {
-        NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.nav_host_fragment_content_main);
-        boolean handled = false;
-        if (navHostFragment != null) {
-            NavController navController = navHostFragment.getNavController();
-            handled = NavigationUI.navigateUp(navController, appBarConfiguration);
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_search) {
+            startActivity(new Intent(this, currentTab == R.id.nav_residents
+                    ? ResidentSearchActivity.class : CaseSearchActivity.class));
+            return true;
         }
-        return handled || super.onSupportNavigateUp();
+        if (id == R.id.action_export) {
+            startActivity(new Intent(this, ExportSummaryActivity.class));
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }
