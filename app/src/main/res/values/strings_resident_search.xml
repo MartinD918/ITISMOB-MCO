@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Attending – Resident Search & Filter + Results (owner: Sanson) -->
+<resources>
+    <string name="rsearch_title">Search Residents</string>
+    <string name="rsearch_surname">Surname</string>
+    <string name="rsearch_first_name">First name</string>
+    <string name="rsearch_more_filters">More filters</string>
+    <string name="rsearch_more_filters_count">More filters (%1$d)</string>
+    <string name="rsearch_year_level">Year level</string>
+    <string name="rsearch_medical_school">Medical school</string>
+    <string name="rsearch_any_school">Any medical school</string>
+    <string name="rsearch_only_mine">Only my residents</string>
+    <string name="rsearch_only_mine_hint">Off: search the whole department</string>
+    <string name="rsearch_only_mine_hint_on">On: only residents you supervise</string>
+    <string name="rsearch_clear">Clear</string>
+    <plurals name="rsearch_found">
+        <item quantity="one">%1$d resident found</item>
+        <item quantity="other">%1$d residents found</item>
+    </plurals>
+    <string name="rsearch_scope_all">across the department</string>
+    <string name="rsearch_scope_mine">under your supervision</string>
+    <string name="rsearch_empty_title">No residents match</string>
+    <string name="rsearch_empty_body">Try fewer letters, another year level, or turn off a filter.</string>
+    <string name="rsearch_year_school_fmt">Year %1$d · %2$s</string>
+    <string name="rsearch_attending_fmt">Attending in charge: %1$s</string>
+    <string name="rsearch_unassigned">Not yet assigned</string>
+    <string name="rsearch_yours">Yours</string>
+    <string name="rsearch_cases_fmt">%1$d cases</string>
+    <string name="rsearch_year_chip_fmt">Year %1$d</string>
+</resources>
