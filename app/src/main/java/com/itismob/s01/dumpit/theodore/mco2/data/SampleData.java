@@ -345,6 +345,23 @@ public final class SampleData {
             pending.put("date_reviewed", "");
             pending.put("remarks", "");
             w.update(DbHelper.T_CASES, pending, "case_number=?", new String[]{latest.get(2)});
+
+            // The attending demo account gets fresh, unread "to review" items for those cases.
+            long now = System.currentTimeMillis();
+            String[] toReview = {latest.get(0), latest.get(2)};
+            long[] ago = {2 * 3_600_000L, 26 * 3_600_000L};
+            for (int i = 0; i < toReview.length; i++) {
+                insertNotification(new AppNotification(attendingId, AppNotification.TYPE_NEW_CASE,
+                        "New case to review", residentName(residentId) + " logged case " + toReview[i]
+                        + " (" + procedureOf(toReview[i]) + ").", toReview[i], "", now - ago[i]));
+            }
+        }
+
+        private String procedureOf(String caseNumber) {
+            try (Cursor c = w.query(DbHelper.T_CASES, new String[]{"procedure_name"}, "case_number=?",
+                    new String[]{caseNumber}, null, null, null)) {
+                return c.moveToFirst() ? c.getString(0) : "";
+            }
         }
 
         private void insertNotification(AppNotification n) {

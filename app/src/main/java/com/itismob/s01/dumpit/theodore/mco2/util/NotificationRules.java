@@ -21,7 +21,7 @@ import java.util.Set;
  */
 public final class NotificationRules {
 
-    public static final int EVALUATION_WINDOW_DAYS = 14;
+    public static final int EVALUATION_WINDOW_DAYS = 30;
 
     private NotificationRules() { }
 

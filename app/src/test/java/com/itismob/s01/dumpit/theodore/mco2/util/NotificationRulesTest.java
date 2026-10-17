@@ -60,7 +60,7 @@ public class NotificationRulesTest {
     }
 
     @Test
-    public void remindsAboutEvaluationWithinTwoWeeksOnlyOncePerDate() {
+    public void remindsAboutEvaluationWithinThirtyDaysOnlyOncePerDate() {
         List<String> dates = Arrays.asList("2026-09-14", "2026-10-30", "2027-01-18");
         List<PatientCase> cases = Collections.singletonList(c("A", PatientCase.STATUS_PENDING, "", ""));
 

@@ -19,6 +19,7 @@
     <color name="mv_outline">#B5C9C5</color>
     <color name="mv_text">#17302B</color>
     <color name="mv_text_muted">#5B716C</color>
+    <color name="mv_unread_bg">#EAF6F2</color>
 
     <!-- Case status badges -->
     <color name="status_pending">#B26A00</color>
