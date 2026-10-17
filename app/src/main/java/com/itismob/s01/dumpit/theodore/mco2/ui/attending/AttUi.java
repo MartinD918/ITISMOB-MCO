@@ -39,6 +39,11 @@ public final class AttUi {
                 context.getResources().getDisplayMetrics()));
     }
 
+    /** "Dr. Elara De Guzman" for clinicians, plain "First Last" for the admin account. */
+    public static String nameOf(User user) {
+        return user.isAdmin() ? user.getFirstName() + " " + user.getLastName() : user.getDisplayName();
+    }
+
     // ---- pills --------------------------------------------------------------------------
 
     /** Colours a MedVault.Badge pill. */
