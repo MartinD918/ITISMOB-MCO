@@ -1,0 +1,72 @@
+<resources>
+    <!-- Review queue (Chiuten) -->
+    <plurals name="review_waiting_fmt">
+        <item quantity="one">%d case waiting</item>
+        <item quantity="other">%d cases waiting</item>
+    </plurals>
+    <string name="review_queue_hint">Oldest first. Tap a case to review it.</string>
+    <string name="review_filter_label">Filter by resident</string>
+    <string name="review_filter_all">All residents</string>
+    <string name="review_empty_title">All caught up</string>
+    <string name="review_empty_message">No cases are waiting for your review.</string>
+    <string name="review_empty_filtered_message">This resident has no cases waiting.</string>
+
+    <!-- Case review screen (Chiuten) -->
+    <string name="review_title">Review Case</string>
+    <string name="review_not_found">That case could not be found.</string>
+    <string name="review_resident_detail_fmt">Year %1$d · %2$s</string>
+    <string name="review_resident_no_rotation_fmt">Year %1$d</string>
+    <string name="review_logged_by">Logged by</string>
+    <string name="review_privacy_note">The patient\'s name is never shown to attendings.</string>
+
+    <string name="review_section_patient">Patient</string>
+    <string name="review_section_admission">Admission</string>
+    <string name="review_section_diagnosis">Diagnosis</string>
+    <string name="review_section_procedure">Procedure</string>
+    <string name="review_section_outcome">Outcome</string>
+
+    <string name="review_field_age">Age</string>
+    <string name="review_field_age_fmt">%d years old</string>
+    <string name="review_field_gravidity">Gravidity</string>
+    <string name="review_field_parity">Parity</string>
+    <string name="review_field_tpal">TPAL (term-preterm-abortion-living)</string>
+    <string name="review_field_admitted">Date admitted</string>
+    <string name="review_field_discharged">Date discharged</string>
+    <string name="review_field_category">Category</string>
+    <string name="review_field_diagnosis">Diagnosis</string>
+    <string name="review_field_indication">Indication</string>
+    <string name="review_field_procedure">Procedure</string>
+    <string name="review_field_procedure_date">Procedure date</string>
+    <string name="review_field_anesthesia">Anesthesia</string>
+    <string name="review_field_role">Role in procedure</string>
+    <string name="review_field_rotation">Rotation</string>
+    <string name="review_field_outcome">Histopathology / outcome</string>
+
+    <string name="review_card_title">Your review</string>
+    <string name="review_card_subtitle">Tag the case and either approve it or send it back to the resident.</string>
+    <string name="review_complexity_hint">Complexity</string>
+    <string name="review_decision_hint">Decision</string>
+    <string name="review_option_complex">Complex</string>
+    <string name="review_option_routine">Routine</string>
+    <string name="review_option_approve">Approve</string>
+    <string name="review_option_flag">Flag for revision</string>
+    <string name="review_comments_hint">Comments for the resident</string>
+    <string name="review_comments_helper">Required when flagging for revision.</string>
+    <string name="review_submit">Submit review</string>
+
+    <string name="review_error_complexity">Choose Complex or Routine.</string>
+    <string name="review_error_decision">Choose Approve or Flag for revision.</string>
+    <string name="review_error_comments">Tell the resident what needs to change.</string>
+
+    <string name="review_confirm_title">Submit this review?</string>
+    <string name="review_confirm_message_fmt">Case #%1$s will be marked \"%2$s\" (%3$s). %4$s will be notified.</string>
+    <string name="review_confirm_yes">Submit</string>
+    <string name="review_submitted_fmt">Review submitted. %1$s has been notified.</string>
+
+    <string name="review_decision_title">Review decision</string>
+    <string name="review_decision_by_fmt">Reviewed by %1$s on %2$s</string>
+    <string name="review_decision_no_comments">No comments were left.</string>
+    <string name="review_decision_comments">Comments</string>
+    <string name="review_waiting_note">This case is waiting for review by %1$s. Only the supervising attending can submit the review.</string>
+    <string name="review_waiting_note_unassigned">Only the resident\'s supervising attending can review this case.</string>
+</resources>

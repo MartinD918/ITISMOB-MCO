@@ -1,0 +1,10 @@
+<resources>
+    <!-- Shared bits used by attending / profile / admin screens -->
+    <string name="att_profile_photo_desc">Profile picture</string>
+    <string name="att_workload_detail_fmt">Year %1$d · %2$d cases · year average %3$s</string>
+    <string name="att_workload_alone_fmt">Year %1$d · %2$d cases</string>
+    <string name="att_workload_over">Above average</string>
+    <string name="att_workload_under">Below average</string>
+    <string name="att_workload_normal">On par</string>
+    <string name="att_workload_no_peers">No peers</string>
+</resources>
