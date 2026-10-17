@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Export Case Summary (owner: Sanson) -->
+<resources>
+    <string name="export_title">Export Case Summary</string>
+    <string name="export_settings">What to export</string>
+    <string name="export_for">Summary for</string>
+    <string name="export_for_self_fmt">Your cases · %1$s</string>
+    <string name="export_all_my_residents">All my residents</string>
+    <string name="export_all_residents">All residents</string>
+    <string name="export_date_range">Date range</string>
+    <string name="export_preset_this_month">This month</string>
+    <string name="export_preset_last_3">Last 3 months</string>
+    <string name="export_preset_last_6">Last 6 months</string>
+    <string name="export_preset_this_year">This year</string>
+    <string name="export_preset_all">All time</string>
+    <string name="export_preset_custom">Custom…</string>
+    <string name="export_pick_range">Choose a date range</string>
+    <string name="export_cases_included">Cases included</string>
+    <string name="export_all_logged">All logged</string>
+    <string name="export_approved_only">Approved only</string>
+    <string name="export_status_all">All statuses</string>
+    <string name="export_status_approved">Approved only</string>
+    <string name="export_include_list">Include case list</string>
+    <string name="export_include_list_hint">Adds case number, date, procedure, role and status. Patient names are never exported.</string>
+    <string name="export_preview">Preview</string>
+    <string name="export_total_label">cases in this summary</string>
+    <string name="export_by_role">Role in procedure</string>
+    <string name="export_by_complexity">Complexity</string>
+    <string name="export_by_procedure">By procedure</string>
+    <string name="export_procedure_hint">Tap a procedure to see roles and complexity.</string>
+    <string name="export_routine">Routine</string>
+    <string name="export_complex">Complex</string>
+    <string name="export_untagged">Not yet tagged</string>
+    <string name="export_complexity_line_fmt">Routine %1$d · Complex %2$d · Not yet tagged %3$d</string>
+    <string name="export_empty">No cases match these settings. Try a wider date range.</string>
+    <string name="export_privacy">Counts only — patient names never leave the owning resident\'s phone.</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="export_share_title">Share case summary</string>
+    <string name="export_saved_fmt">Saved %1$s</string>
+    <string name="export_failed">Could not create the file. Please try again.</string>
+</resources>
