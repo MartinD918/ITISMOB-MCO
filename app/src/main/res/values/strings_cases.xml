@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- My Cases list and Case Details (owners: Dumpit, Estrella). Names start with cases_. -->
+<resources>
+    <!-- My Cases (Dumpit) -->
+    <string name="cases_filter_all">All</string>
+    <string name="cases_chip_fmt">%1$s (%2$d)</string>
+    <string name="cases_empty_none">You have not logged any cases yet.\nTap below to log your first one.</string>
+    <string name="cases_empty_other">No cases have been logged yet.</string>
+    <string name="cases_empty_filtered_fmt">No cases with status \"%1$s\".</string>
+    <string name="cases_log_first">Log a case</string>
+</resources>
