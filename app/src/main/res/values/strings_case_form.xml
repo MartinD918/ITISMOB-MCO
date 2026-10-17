@@ -38,7 +38,7 @@
     <string name="form_hint_p">P</string>
     <string name="form_hint_a">A</string>
     <string name="form_hint_l">L</string>
-    <string name="form_tpal_warning">Check the TPAL: T + P should equal the parity and T + P + A the gravidity. You can still save.</string>
+    <string name="form_tpal_warning">Check the TPAL: T + P should equal the parity, and T + P + A the gravidity (or gravidity minus the current pregnancy). You can still save.</string>
 
     <!-- Admission -->
     <string name="form_hint_admitted">Date admitted</string>

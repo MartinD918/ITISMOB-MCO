@@ -97,7 +97,10 @@ public final class CaseValidator {
         if (blank(in.t) || blank(in.p) || blank(in.a) || blank(in.l)) e.put(TPAL, Error.REQUIRED);
         else if (t < 0 || p < 0 || a < 0 || l < 0) e.put(TPAL, Error.NOT_A_NUMBER);
         else if (t > MAX_COUNT || p > MAX_COUNT || a > MAX_COUNT || l > MAX_COUNT) e.put(TPAL, Error.OUT_OF_RANGE);
-        else if (gravidity >= 0 && parity >= 0 && (t + p != parity || t + p + a != gravidity)) {
+        // Gravidity may also count the current pregnancy (patient admitted pregnant), so
+        // T + P + A can equal G or G - 1.
+        else if (gravidity >= 0 && parity >= 0
+                && (t + p != parity || (t + p + a != gravidity && t + p + a != gravidity - 1))) {
             r.warnings.add(Warning.TPAL_MISMATCH);
         }
 

@@ -162,6 +162,29 @@ public class CaseValidatorTest {
     }
 
     @Test
+    public void currentPregnancyCountsInGravidityButNotInTpal() {
+        // G2 P1 admitted in labor: T+P+A = 1, plus the current pregnancy = 2.
+        in.gravidity = "2";
+        in.parity = "1";
+        in.t = "1";
+        in.p = "0";
+        in.a = "0";
+        in.l = "1";
+        assertTrue(run().getWarnings().isEmpty());
+    }
+
+    @Test
+    public void gravidityTwoAboveTheTpalTotalStillWarns() {
+        in.gravidity = "4";
+        in.parity = "1";
+        in.t = "1";
+        in.p = "0";
+        in.a = "0";
+        in.l = "1";
+        assertTrue(run().getWarnings().contains(CaseValidator.Warning.TPAL_MISMATCH));
+    }
+
+    @Test
     public void tpalFormatAndParse() {
         assertEquals("1-0-2-1", CaseValidator.joinTpal("1", "0", "2", "1"));
         String[] parts = CaseValidator.splitTpal("3-1-0-4");

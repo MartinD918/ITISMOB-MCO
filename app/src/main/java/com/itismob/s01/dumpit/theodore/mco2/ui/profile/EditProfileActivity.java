@@ -173,6 +173,8 @@ public class EditProfileActivity extends AppCompatActivity {
 
     private void refreshAvatar() {
         AttUi.previewPhoto(findViewById(R.id.editAvatar), user, photoUri);
+        // "Remove photo" only makes sense when there is a photo.
+        findViewById(R.id.removePhotoBtn).setVisibility(photoUri.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     // ---- certifications -----------------------------------------------------------------
