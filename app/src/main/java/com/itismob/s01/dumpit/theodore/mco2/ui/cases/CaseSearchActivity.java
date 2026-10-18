@@ -138,9 +138,9 @@ public class CaseSearchActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (me == null) return;
-        // Cases may have been edited or reviewed since last time: read them again.
         loadBase();
-        adapter = new CaseAdapter(UiUtils.nameMap(users.getAllUsers()), !me.isResident(), this::openCase);
+        // Search results always show the assigned resident 
+        adapter = new CaseAdapter(UiUtils.nameMap(users.getAllUsers()), true, this::openCase);
         resultsRv.setAdapter(adapter);
         refresh();
     }
