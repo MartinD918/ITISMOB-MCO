@@ -19,9 +19,8 @@ import java.util.List;
 
 /**
  * Standardized dropdown lists and board minimums (Reference List Sync).
- * Prototype: read from {@code assets/reference_lists.json} on first run and cached in SQLite.
- * Final app: the same JSON is downloaded over HTTPS, so the department can update lists
- * without releasing a new version.
+ * Read from {@code assets/reference_lists.json} (bundled with the app) on first run and cached
+ * in SQLite (reloaded only when the reference table is empty, e.g. after clearing app data).
  */
 public class ReferenceRepository {
 

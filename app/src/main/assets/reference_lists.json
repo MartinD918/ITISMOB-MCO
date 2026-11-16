@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "SAMPLE reference data for the MCO2 prototype. In the final app this JSON is fetched over HTTPS and cached into SQLite.",
+  "note": "Sample reference data, bundled with the app and cached into SQLite on first run.",
   "procedures": [
     { "name": "Normal Spontaneous Delivery", "category": "OB" },
     { "name": "Primary Cesarean Section", "category": "OB" },

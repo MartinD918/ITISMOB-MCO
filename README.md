@@ -20,7 +20,7 @@ All patient data is **sample data** generated on first launch (no real patients)
 ## How it is built
 - Java + XML views, Material 3. Bottom tabs are Fragments in `MainActivity`; other screens are Activities.
 - SQLite (`data/DbHelper`) behind repositories; login session in SharedPreferences.
-- Dropdown lists and board minimums come from `assets/reference_lists.json` (stands in for the HTTPS download).
+- Dropdown lists and board minimums come from `assets/reference_lists.json` (bundled with the app, cached in SQLite).
 - Charts: [MPAndroidChart](https://github.com/PhilJay/MPAndroidChart).
 - See `AGENTS.md` for screen ownership and team rules.
 

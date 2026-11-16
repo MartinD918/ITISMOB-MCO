@@ -7,8 +7,8 @@ import android.database.sqlite.SQLiteOpenHelper;
 /**
  * The on-device SQLite database. Every screen goes through a repository
  * (UserRepository, CaseRepository, ...) instead of using this class directly.
- * When Firebase arrives, the repositories sync these tables with Firestore —
- * except {@code cases.patient_name}, which never leaves the device (Data Privacy Act).
+ * All data stays on the phone (no backend server in this build), so
+ * {@code cases.patient_name} never leaves the device (Data Privacy Act).
  */
 public class DbHelper extends SQLiteOpenHelper {
 

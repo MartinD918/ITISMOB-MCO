@@ -90,7 +90,7 @@ public class LoginActivity extends AppCompatActivity {
         passwordTil.setError(password.isEmpty() ? getString(R.string.login_error_password) : null);
         if (email.isEmpty() || password.isEmpty()) return;
 
-        // 2. Check the account (Firebase Authentication will replace this in MCO3).
+        // 2. Check the account against the on-device users table.
         User user = users.authenticate(email, password);
         if (user == null) {
             passwordTil.setError(getString(R.string.login_error_invalid));
