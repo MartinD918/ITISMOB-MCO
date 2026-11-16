@@ -317,6 +317,11 @@ public final class SampleData {
                 while (c.moveToNext()) latest.add(c.getString(0));
             }
             if (latest.size() < 4) return;
+            // The three cases changed below get new statuses, so drop the history generated
+            // for their old status (an "approved" notice for a case that is now pending).
+            for (int i = 0; i < 3; i++) {
+                w.delete(DbHelper.T_NOTIFS, "case_number=?", new String[]{latest.get(i)});
+            }
             ContentValues incomplete = new ContentValues();
             incomplete.put("status", PatientCase.STATUS_PENDING);
             incomplete.put("outcome", "");

@@ -13,3 +13,5 @@
 
 ## 2026-11-16
 - 20:50 — Phone notifications: new in-app notifications are posted to the phone's notification shade (grouped, max 3 + summary), daily 8:00 AlarmManager reminder check re-armed after reboot, Android 13 permission prompt, tap opens Alerts; DB v2 adds `notifications.is_pushed` (PushRules + tests, PhoneNotifier, ReminderAlarm, MainActivity, NotificationRepository, DbHelper) — Sanson
+- 21:10 — MCO3 emulator QA pass on every screen for resident, attending and admin. Fixed: sample data left an "approved" notification on demo cases that were reset to pending (SampleData); procedure bar chart cut off the first letter of long names (ResidentDashboardFragment — Dumpit's screen); "Edit case" button covered the last card (activity_case_detail.xml — Estrella's screen). Checked and working: login, dashboards, My Cases, case details/edit/history, New Log validation + ownership lock, both case searches + filters, resident search, review approve → resident phone notification, profile/edit profile, export PDF, admin users/edit/add-account validation — Sanson
+

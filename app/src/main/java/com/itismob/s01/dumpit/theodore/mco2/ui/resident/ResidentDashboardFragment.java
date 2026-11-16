@@ -314,6 +314,7 @@ public class ResidentDashboardFragment extends Fragment {
 
         HorizontalBarChart chart = procedureChart;
         styleBasicChart(chart);
+        chart.setExtraLeftOffset(10f);                   // MPAndroidChart measures the labels a few px short; stops "Normal…" losing its first letter
         chart.getLegend().setEnabled(false);
         XAxis x = chart.getXAxis();
         x.setPosition(XAxis.XAxisPosition.BOTTOM);       // the left edge on a horizontal chart
