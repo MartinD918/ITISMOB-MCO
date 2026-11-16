@@ -11,7 +11,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** In-app notifications (the Notifications page). No system push in the prototype. */
+/**
+ * Notifications (owner: Sanson): the in-app Notifications page, plus the "posted to phone"
+ * flag used by ui/notifications/PhoneNotifier.
+ */
 public class NotificationRepository {
 
     private final DbHelper db;
@@ -63,6 +66,7 @@ public class NotificationRepository {
         cv.put("dedup_key", n.getDedupKey());
         cv.put("created_at", n.getCreatedAt());
         cv.put("is_read", n.isRead() ? 1 : 0);
+        cv.put("is_pushed", n.isPushed() ? 1 : 0);
         n.setId(db.getWritableDatabase().insert(DbHelper.T_NOTIFS, null, cv));
         return true;
     }
@@ -71,6 +75,16 @@ public class NotificationRepository {
         ContentValues cv = new ContentValues();
         cv.put("is_read", 1);
         db.getWritableDatabase().update(DbHelper.T_NOTIFS, cv, "id=?", new String[]{String.valueOf(notificationId)});
+    }
+
+    /** Records that these notifications are now in the phone's notification shade. */
+    public void markPushed(List<AppNotification> posted) {
+        ContentValues cv = new ContentValues();
+        cv.put("is_pushed", 1);
+        for (AppNotification n : posted) {
+            db.getWritableDatabase().update(DbHelper.T_NOTIFS, cv, "id=?", new String[]{String.valueOf(n.getId())});
+            n.setPushed(true);
+        }
     }
 
     public void markAllRead(long userId) {
@@ -90,6 +104,7 @@ public class NotificationRepository {
         n.setDedupKey(UserRepository.str(c, "dedup_key"));
         n.setCreatedAt(c.getLong(c.getColumnIndexOrThrow("created_at")));
         n.setRead(c.getInt(c.getColumnIndexOrThrow("is_read")) == 1);
+        n.setPushed(c.getInt(c.getColumnIndexOrThrow("is_pushed")) == 1);
         return n;
     }
 }

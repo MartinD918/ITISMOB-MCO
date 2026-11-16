@@ -1,12 +1,18 @@
 package com.itismob.s01.dumpit.theodore.mco2;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.badge.BadgeDrawable;
@@ -26,6 +32,8 @@ import com.itismob.s01.dumpit.theodore.mco2.ui.cases.CaseSearchActivity;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
 import com.itismob.s01.dumpit.theodore.mco2.ui.export.ExportSummaryActivity;
 import com.itismob.s01.dumpit.theodore.mco2.ui.notifications.NotificationsFragment;
+import com.itismob.s01.dumpit.theodore.mco2.ui.notifications.PhoneNotifier;
+import com.itismob.s01.dumpit.theodore.mco2.ui.notifications.ReminderAlarm;
 import com.itismob.s01.dumpit.theodore.mco2.ui.notifications.ReminderGenerator;
 import com.itismob.s01.dumpit.theodore.mco2.ui.profile.ProfileFragment;
 import com.itismob.s01.dumpit.theodore.mco2.ui.resident.ResidentDashboardFragment;
@@ -40,10 +48,19 @@ import com.itismob.s01.dumpit.theodore.mco2.ui.search.ResidentSearchActivity;
 public class MainActivity extends AppCompatActivity {
 
     private static final String STATE_TAB = "selected_tab";
+    /** Intent extra: which tab to open (used by phone notifications). */
+    public static final String EXTRA_OPEN_TAB = "open_tab";
+    public static final String TAB_NOTIFICATIONS = "notifications";
 
     private BottomNavigationView bottomNav;
     private User user;
     private int currentTab;
+
+    /** Android 13+ asks before an app may post phone notifications. */
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) PhoneNotifier.deliver(this, user.getId());
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,10 +93,18 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        // 3. Reminders (incomplete logs, evaluation dates) are refreshed on every app start.
+        // 3. Reminders (incomplete logs, evaluation dates) are refreshed on every app start,
+        //    and once a day by ReminderAlarm; new ones are posted to the phone in onResume.
         ReminderGenerator.run(this, user);
+        PhoneNotifier.createChannel(this);
+        ReminderAlarm.schedule(this);
+        askForNotificationPermission();
 
         int tab = savedInstanceState != null ? savedInstanceState.getInt(STATE_TAB, R.id.nav_dashboard) : R.id.nav_dashboard;
+        if (savedInstanceState == null && TAB_NOTIFICATIONS.equals(getIntent().getStringExtra(EXTRA_OPEN_TAB))
+                && bottomNav.getMenu().findItem(R.id.nav_notifications) != null) {
+            tab = R.id.nav_notifications;
+        }
         bottomNav.setSelectedItemId(tab);
         if (currentTab == 0) showTab(tab);   // setSelectedItemId does not fire if already selected
     }
@@ -87,7 +112,27 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (bottomNav != null) refreshNotificationBadge();
+        if (bottomNav == null) return;
+        PhoneNotifier.deliver(this, user.getId());
+        refreshNotificationBadge();
+    }
+
+    /** Tapping a phone notification while the app is open jumps to the Notifications tab. */
+    @Override
+    protected void onNewIntent(@NonNull Intent intent) {
+        super.onNewIntent(intent);
+        if (bottomNav != null && TAB_NOTIFICATIONS.equals(intent.getStringExtra(EXTRA_OPEN_TAB))
+                && bottomNav.getMenu().findItem(R.id.nav_notifications) != null) {
+            bottomNav.setSelectedItemId(R.id.nav_notifications);
+        }
+    }
+
+    private void askForNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
     }
 
     @Override

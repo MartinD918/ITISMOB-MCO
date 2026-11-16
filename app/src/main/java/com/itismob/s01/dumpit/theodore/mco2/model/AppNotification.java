@@ -1,7 +1,8 @@
 package com.itismob.s01.dumpit.theodore.mco2.model;
 
 /**
- * One item on the in-app Notifications page (Facebook-style list; no system push).
+ * One item on the in-app Notifications page (Facebook-style list). {@code pushed} records that
+ * it was also posted to the phone's notification shade (see ui/notifications/PhoneNotifier).
  * {@code dedupKey} stops the same reminder from being added twice
  * (e.g. "INCOMPLETE:OB-2026-0012" or "EVALUATION:2026-11-15").
  */
@@ -22,6 +23,7 @@ public class AppNotification {
     private String dedupKey = "";
     private long createdAt;
     private boolean read;
+    private boolean pushed;
 
     public AppNotification() { }
 
@@ -56,4 +58,6 @@ public class AppNotification {
     public void setCreatedAt(long createdAt) { this.createdAt = createdAt; }
     public boolean isRead() { return read; }
     public void setRead(boolean read) { this.read = read; }
+    public boolean isPushed() { return pushed; }
+    public void setPushed(boolean pushed) { this.pushed = pushed; }
 }

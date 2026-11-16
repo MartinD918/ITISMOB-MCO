@@ -13,7 +13,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DbHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "medvault.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;   // 2: notifications.is_pushed
 
     public static final String T_USERS = "users";
     public static final String T_CASES = "cases";
@@ -104,7 +104,8 @@ public class DbHelper extends SQLiteOpenHelper {
                 + "case_number TEXT DEFAULT '',"
                 + "dedup_key TEXT DEFAULT '',"
                 + "created_at INTEGER NOT NULL,"
-                + "is_read INTEGER NOT NULL DEFAULT 0)");
+                + "is_read INTEGER NOT NULL DEFAULT 0,"
+                + "is_pushed INTEGER NOT NULL DEFAULT 0)");
 
         db.execSQL("CREATE TABLE " + T_REFERENCE + " ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -125,7 +126,13 @@ public class DbHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Prototype: sample data only, so rebuild from scratch.
+        // 1. v1 → v2: keep everyone's data, add the "posted to phone" flag. Old rows count as
+        //    already posted so the phone is not flooded with past notifications.
+        if (oldVersion == 1 && newVersion == 2) {
+            db.execSQL("ALTER TABLE " + T_NOTIFS + " ADD COLUMN is_pushed INTEGER NOT NULL DEFAULT 1");
+            return;
+        }
+        // 2. Anything else: sample data only, so rebuild from scratch.
         db.execSQL("DROP TABLE IF EXISTS " + T_USERS);
         db.execSQL("DROP TABLE IF EXISTS " + T_CASES);
         db.execSQL("DROP TABLE IF EXISTS " + T_EDITS);

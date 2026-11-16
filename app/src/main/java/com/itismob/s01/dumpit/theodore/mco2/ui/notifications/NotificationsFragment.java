@@ -79,6 +79,7 @@ public class NotificationsFragment extends Fragment {
         unreadChip.setOnCheckedChangeListener((chip, checked) -> refresh());
         markAllBtn.setOnClickListener(v -> {
             repo.markAllRead(user.getId());
+            PhoneNotifier.clearAll(requireContext());
             Toast.makeText(requireContext(), R.string.notif_marked_all, Toast.LENGTH_SHORT).show();
             refresh();
         });

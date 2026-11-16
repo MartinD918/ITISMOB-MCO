@@ -16,6 +16,8 @@ import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.itismob.s01.dumpit.theodore.mco2.R;
 import com.itismob.s01.dumpit.theodore.mco2.data.SessionManager;
+import com.itismob.s01.dumpit.theodore.mco2.ui.notifications.PhoneNotifier;
+import com.itismob.s01.dumpit.theodore.mco2.ui.notifications.ReminderAlarm;
 import com.itismob.s01.dumpit.theodore.mco2.data.UserRepository;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
 import com.itismob.s01.dumpit.theodore.mco2.ui.attending.AttUi;
@@ -137,6 +139,8 @@ public class ProfileFragment extends Fragment {
                 .setPositiveButton(R.string.profile_logout, (d, w) -> {
                     // 1. Forget the session, 2. start fresh at the login screen.
                     new SessionManager(requireContext()).logout();
+                    PhoneNotifier.clearAll(requireContext());
+                    ReminderAlarm.cancel(requireContext());
                     Intent intent = new Intent(requireContext(), LoginActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);

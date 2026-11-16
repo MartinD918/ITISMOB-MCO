@@ -374,6 +374,7 @@ public final class SampleData {
             cv.put("dedup_key", n.getDedupKey());
             cv.put("created_at", n.getCreatedAt());
             cv.put("is_read", n.isRead() ? 1 : 0);
+            cv.put("is_pushed", 1);   // sample history: never posted to the phone
             w.insert(DbHelper.T_NOTIFS, null, cv);
         }
 

@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Phone notifications (Android 13+ asks the user) and re-arming the daily reminder after a reboot. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -24,7 +28,7 @@
         </activity>
 
         <!-- Home host with the Universal Task Bar -->
-        <activity android:name=".MainActivity" />
+        <activity android:name=".MainActivity" android:launchMode="singleTop" />
 
         <!-- Cases -->
         <activity android:name=".ui.cases.CaseFormActivity" android:windowSoftInputMode="adjustResize" />
@@ -45,6 +49,15 @@
 
         <!-- Export -->
         <activity android:name=".ui.export.ExportSummaryActivity" />
+
+        <!-- Daily reminder check (AlarmManager) + re-arm after reboot -->
+        <receiver
+            android:name=".ui.notifications.ReminderAlarm"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Lets the share sheet read exported PDF/CSV files from the app's cache. -->
         <provider

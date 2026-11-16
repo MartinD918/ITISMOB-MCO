@@ -11,3 +11,5 @@
 ## 2026-10-18
 - 19:38 — Ensured search result items always display the assigned resident name — Navato
 
+## 2026-11-16
+- 20:50 — Phone notifications: new in-app notifications are posted to the phone's notification shade (grouped, max 3 + summary), daily 8:00 AlarmManager reminder check re-armed after reboot, Android 13 permission prompt, tap opens Alerts; DB v2 adds `notifications.is_pushed` (PushRules + tests, PhoneNotifier, ReminderAlarm, MainActivity, NotificationRepository, DbHelper) — Sanson

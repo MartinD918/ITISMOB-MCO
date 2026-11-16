@@ -16,7 +16,7 @@ import java.util.List;
  * Notifications & Reminders (owner: Sanson). Saves the reminders NotificationRules decides a
  * resident should get (incomplete logs, upcoming evaluation). Runs when the app opens and
  * whenever the Notifications page is shown; duplicates are skipped by dedup key.
- * In the final app this would also post a system notification via AlarmManager.
+ * PhoneNotifier then posts anything new to the phone; ReminderAlarm runs this daily.
  */
 public final class ReminderGenerator {
 

@@ -1,6 +1,7 @@
 # MedVault — state
 
-**Branch:** `foundation` · **MCO2 due:** 2026-10-31 · Gate: green (104 unit tests).
+**Branch:** `v1-sanson` · **MCO3 due:** 2026-12-03 (app + technical docs + WBS) · Gate: green.
+Decisions 2026-11-16: no backend (SQLite stays), bundled reference lists, add phone notifications, Sanson does full QA on all screens + writes all docs.
 Legend: ✅ built + checked on emulator · 🟡 built, not yet checked on emulator · ⬜ not started
 
 ## Foundation (Sanson)
@@ -30,6 +31,13 @@ All checked on the emulator 2026-10-17 (second pass):
 - ✅ Admin overview, user management, Edit User (deactivate → login refused)
 
 Fixed in the second pass: TPAL warning wrongly fired for pregnant patients (G counts the current pregnancy); "Remove photo" showed with no photo.
+
+## MCO3 (Sanson, 2026-11-16)
+- ✅ Phone notifications (shade + daily 8:00 alarm + permission + tap → Alerts)
+- ⬜ Emulator QA + fix pass, every screen, all roles
+- ⬜ Screenshots + architecture / use-case diagrams
+- ⬜ Final Project doc (all 5 sections) + WBS in `docs/`
+- ⬜ Push `v1-sanson`, merge to master
 
 ## Next
 - Teammates review their screens and polish (each class header names the owner).

@@ -12,4 +12,13 @@
     <string name="notif_empty_unread">No unread notifications.</string>
     <string name="notif_unread_dot">Unread</string>
     <string name="notif_case_gone">That case could not be found.</string>
+    <!-- Phone notifications (shade) -->
+    <string name="notif_channel_name">Reminders and reviews</string>
+    <string name="notif_channel_desc">Incomplete case logs, review results, evaluation dates and cases waiting for review.</string>
+    <string name="notif_summary_title">MedVault</string>
+    <plurals name="notif_more_fmt">
+        <item quantity="one">+%1$d more in MedVault</item>
+        <item quantity="other">+%1$d more in MedVault</item>
+    </plurals>
+    <string name="notif_permission_denied">Phone notifications are off. Reminders will still appear on this page.</string>
 </resources>
