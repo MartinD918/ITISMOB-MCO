@@ -1,8 +1,12 @@
 package com.itismob.s01.dumpit.theodore.mco2.data;
 
+import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
+import com.itismob.s01.dumpit.theodore.mco2.util.PasswordHasher;
 
 /**
  * The on-device SQLite database. Every screen goes through a repository
@@ -13,7 +17,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DbHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "medvault.db";
-    private static final int DB_VERSION = 2;   // 2: notifications.is_pushed
+    private static final int DB_VERSION = 3;   // 2: notifications.is_pushed · 3: hashed passwords
 
     public static final String T_USERS = "users";
     public static final String T_CASES = "cases";
@@ -128,11 +132,23 @@ public class DbHelper extends SQLiteOpenHelper {
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // 1. v1 → v2: keep everyone's data, add the "posted to phone" flag. Old rows count as
         //    already posted so the phone is not flooded with past notifications.
-        if (oldVersion == 1 && newVersion == 2) {
+        if (oldVersion < 2) {
             db.execSQL("ALTER TABLE " + T_NOTIFS + " ADD COLUMN is_pushed INTEGER NOT NULL DEFAULT 1");
-            return;
         }
-        // 2. Anything else: sample data only, so rebuild from scratch.
+        // 2. v2 → v3: passwords were stored as typed; replace each with a salted hash.
+        if (oldVersion < 3) {
+            try (Cursor c = db.query(T_USERS, new String[]{"id", "password"}, null, null, null, null, null)) {
+                while (c.moveToNext()) {
+                    String pw = c.getString(1);
+                    if (PasswordHasher.isHashed(pw)) continue;
+                    ContentValues cv = new ContentValues();
+                    cv.put("password", PasswordHasher.hash(pw));
+                    db.update(T_USERS, cv, "id=?", new String[]{String.valueOf(c.getLong(0))});
+                }
+            }
+        }
+        if (newVersion <= 3) return;   // migrations above keep all data
+        // 3. Anything else: sample data only, so rebuild from scratch.
         db.execSQL("DROP TABLE IF EXISTS " + T_USERS);
         db.execSQL("DROP TABLE IF EXISTS " + T_CASES);
         db.execSQL("DROP TABLE IF EXISTS " + T_EDITS);

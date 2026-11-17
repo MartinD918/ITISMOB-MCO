@@ -16,7 +16,7 @@ public class User {
 
     private long id;
     private String email;
-    private String password;          // stored on the device only (no backend in this build)
+    private String password;          // salted PBKDF2 hash once saved (see util/PasswordHasher)
     private String role;
     private String firstName;
     private String lastName;

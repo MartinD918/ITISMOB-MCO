@@ -16,3 +16,6 @@
 - 21:10 — MCO3 emulator QA pass on every screen for resident, attending and admin. Fixed: sample data left an "approved" notification on demo cases that were reset to pending (SampleData); procedure bar chart cut off the first letter of long names (ResidentDashboardFragment — Dumpit's screen); "Edit case" button covered the last card (activity_case_detail.xml — Estrella's screen). Checked and working: login, dashboards, My Cases, case details/edit/history, New Log validation + ownership lock, both case searches + filters, resident search, review approve → resident phone notification, profile/edit profile, export PDF, admin users/edit/add-account validation — Sanson
 - 21:25 — MCO3 diagrams: use case, architecture and SQLite tables (docs/mco3/diagrams, generator script + SVG + PNG); comments, README and AGENTS.md now say "no backend, bundled reference lists" instead of Firebase/HTTPS (DbHelper, ReferenceRepository, LoginActivity, User, reference_lists.json) — Sanson
 
+## 2026-11-17
+- 13:40 — Passwords are now stored as salted PBKDF2-SHA256 hashes instead of plain text; DB v3 upgrade hashes existing accounts; login and change-password verify the hash (PasswordHasher + tests, UserRepository, SampleData, DbHelper, EditProfileActivity). Checked on the emulator: v1→v3 upgrade, wrong password refused, change password, fresh install — Sanson
+

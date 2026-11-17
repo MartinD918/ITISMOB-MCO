@@ -24,6 +24,7 @@ import com.itismob.s01.dumpit.theodore.mco2.data.UserRepository;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
 import com.itismob.s01.dumpit.theodore.mco2.ui.attending.AttUi;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
+import com.itismob.s01.dumpit.theodore.mco2.util.PasswordHasher;
 import com.itismob.s01.dumpit.theodore.mco2.util.AccountValidator;
 
 import java.util.ArrayList;
@@ -248,7 +249,7 @@ public class EditProfileActivity extends AppCompatActivity {
             if (current.isEmpty()) {
                 currentPwTil.setError(getString(R.string.profile_edit_error_password_required));
                 ok = false;
-            } else if (!current.equals(user.getPassword())) {
+            } else if (!PasswordHasher.verify(current, user.getPassword())) {
                 currentPwTil.setError(getString(R.string.profile_edit_error_password_current));
                 ok = false;
             }

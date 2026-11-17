@@ -9,6 +9,7 @@ import com.itismob.s01.dumpit.theodore.mco2.model.AppNotification;
 import com.itismob.s01.dumpit.theodore.mco2.model.PatientCase;
 import com.itismob.s01.dumpit.theodore.mco2.model.Requirement;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
+import com.itismob.s01.dumpit.theodore.mco2.util.PasswordHasher;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -182,7 +183,7 @@ public final class SampleData {
         private long insertUser(User u) {
             ContentValues cv = new ContentValues();
             cv.put("email", u.getEmail());
-            cv.put("password", u.getPassword());
+            cv.put("password", PasswordHasher.hash(u.getPassword()));
             cv.put("role", u.getRole());
             cv.put("first_name", u.getFirstName());
             cv.put("last_name", u.getLastName());

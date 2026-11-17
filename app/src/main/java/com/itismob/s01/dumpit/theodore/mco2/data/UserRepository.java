@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
+import com.itismob.s01.dumpit.theodore.mco2.util.PasswordHasher;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,7 +25,7 @@ public class UserRepository {
     /** The matching active account, or null if the email/password is wrong or the account is deactivated. */
     public User authenticate(String email, String password) {
         User u = findByEmail(email);
-        if (u == null || !u.isActive() || !u.getPassword().equals(password)) return null;
+        if (u == null || !u.isActive() || !PasswordHasher.verify(password, u.getPassword())) return null;
         return u;
     }
 
@@ -117,7 +118,9 @@ public class UserRepository {
     private static ContentValues toValues(User u) {
         ContentValues cv = new ContentValues();
         cv.put("email", u.getEmail().trim());
-        cv.put("password", u.getPassword());
+        // Plain passwords (new account, changed password) are hashed here; stored hashes pass through.
+        String pw = u.getPassword();
+        cv.put("password", PasswordHasher.isHashed(pw) ? pw : PasswordHasher.hash(pw));
         cv.put("role", u.getRole());
         cv.put("first_name", u.getFirstName());
         cv.put("last_name", u.getLastName());

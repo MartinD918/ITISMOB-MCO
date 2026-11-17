@@ -36,6 +36,7 @@ Fixed in the second pass: TPAL warning wrongly fired for pregnant patients (G co
 - ✅ Phone notifications (shade + daily 8:00 alarm + permission + tap → Alerts)
 - ✅ Emulator QA + fix pass, every screen, all roles (3 fixes; screenshots in `docs/mco3/screenshots`)
 - ✅ Screenshots + architecture / use-case / database diagrams (`docs/mco3/diagrams`, regenerate with `python3 docs/mco3/diagrams/make_diagrams.py`)
+- ✅ Passwords hashed (PBKDF2, DB v3)
 - ⬜ Final Project doc (all 5 sections) + WBS in `docs/`
 - ⬜ Push `v1-sanson`, merge to master
 
