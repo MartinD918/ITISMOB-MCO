@@ -18,4 +18,5 @@
 
 ## 2026-11-17
 - 13:40 — Passwords are now stored as salted PBKDF2-SHA256 hashes instead of plain text; DB v3 upgrade hashes existing accounts; login and change-password verify the hash (PasswordHasher + tests, UserRepository, SampleData, DbHelper, EditProfileActivity). Checked on the emulator: v1→v3 upgrade, wrong password refused, change password, fresh install — Sanson
+- 14:20 — MCO3 documentation: technical documentation (all five sections, 38 screenshots, 3 diagrams, full data dictionary) and Work Breakdown Structure filled into the course templates, with PDF copies (docs/mco3: build_docs.py, diagrams/make_wbs.py, *.docx, *.pdf, README.md). WBS cover has highlighted blanks for section and degree programs — Sanson
 

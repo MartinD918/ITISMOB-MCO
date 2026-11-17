@@ -240,8 +240,8 @@ def table(x, y, name, cols, w=300):
 
 def database_diagram():
     W, H = 1440, 900
-    b = text(720, 30, "MedVault — SQLite tables (medvault.db, version 2)", 19, "bold", fill=TEAL_DARK)
-    users = [("id", "INTEGER", "PK"), ("email", "TEXT", "UNIQUE"), ("password", "TEXT", ""), ("role", "TEXT", ""),
+    b = text(720, 30, "MedVault — SQLite tables (medvault.db, version 3)", 19, "bold", fill=TEAL_DARK)
+    users = [("id", "INTEGER", "PK"), ("email", "TEXT", "UNIQUE"), ("password", "TEXT", "hash"), ("role", "TEXT", ""),
              ("first_name, last_name", "TEXT", ""), ("active", "INTEGER", ""), ("year_level", "INTEGER", ""),
              ("attending_id", "INTEGER", "FK"), ("rotation, sub_specialty", "TEXT", ""),
              ("specialty, medical_school", "TEXT", ""), ("residency_training", "TEXT", ""),

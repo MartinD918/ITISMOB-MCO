@@ -37,7 +37,7 @@ Fixed in the second pass: TPAL warning wrongly fired for pregnant patients (G co
 - ✅ Emulator QA + fix pass, every screen, all roles (3 fixes; screenshots in `docs/mco3/screenshots`)
 - ✅ Screenshots + architecture / use-case / database diagrams (`docs/mco3/diagrams`, regenerate with `python3 docs/mco3/diagrams/make_diagrams.py`)
 - ✅ Passwords hashed (PBKDF2, DB v3)
-- ⬜ Final Project doc (all 5 sections) + WBS in `docs/`
+- ✅ Final Project doc (all 5 sections) + WBS in `docs/mco3/` (rebuild: `docs/mco3/README.md`). Group still fills the WBS cover blanks (section, programs) and reviews their sections.
 - ⬜ Push `v1-sanson`, merge to master
 
 ## Next
