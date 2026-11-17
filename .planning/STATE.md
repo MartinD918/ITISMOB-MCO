@@ -38,14 +38,15 @@ Fixed in the second pass: TPAL warning wrongly fired for pregnant patients (G co
 - ✅ Screenshots + architecture / use-case / database diagrams (`docs/mco3/diagrams`, regenerate with `python3 docs/mco3/diagrams/make_diagrams.py`)
 - ✅ Passwords hashed (PBKDF2, DB v3)
 - ✅ Final Project doc (all 5 sections) + WBS in `docs/mco3/` (rebuild: `docs/mco3/README.md`). Group still fills the WBS cover blanks (section, programs) and reviews their sections.
-- ⬜ Push `v1-sanson`, merge to master
+- ✅ Pushed `v1-sanson` and merged to `master` (2026-11-17)
 
-## Next
-- Teammates review their screens and polish (each class header names the owner).
-- Open a PR `foundation` → `master` when the owner says so.
+## Next (before 2026-12-03)
+- Group fills the WBS cover blanks (class section, degree programs) and reviews their own sections in `docs/mco3/*.docx`.
+- Submit: Android Studio → File → Manage IDE Settings → Export to Zip file, plus the two documents.
 
 ## Gotchas
 - `gradlew` needed `chmod +x` (repo came from Windows); `local.properties` is per-machine.
 - Sample data is generated relative to today; clear app data to re-seed.
 - Patient name must never appear outside the owning resident's views (edit history stores "(private)").
+- DB is version 3: v2 added `notifications.is_pushed`, v3 hashed passwords (PasswordHasher). Demo password is still `medvault123`.
 - Agent worktrees used: `../ITISMOB-MCO-wt/{resident,attending}` (merged and removed).
