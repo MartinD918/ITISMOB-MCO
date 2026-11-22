@@ -100,6 +100,8 @@ public class CaseRepository {
         c.setCreatedAt(now);
         c.setUpdatedAt(now);
         db.getWritableDatabase().insert(DbHelper.T_CASES, null, toValues(c));
+        User owner = new UserRepository(context).getUser(c.getResidentId());
+        if (owner != null) new FirestoreDataRepository(context).saveCase(c, owner.getAttendingId(), true);
         notifyAttendingOfNewCase(c, now, false);
         return true;
     }
@@ -143,6 +145,8 @@ public class CaseRepository {
         } finally {
             w.endTransaction();
         }
+        User owner = new UserRepository(context).getUser(updated.getResidentId());
+        if (owner != null) new FirestoreDataRepository(context).saveCase(updated, owner.getAttendingId(), false);
         if (resubmitted) notifyAttendingOfNewCase(updated, now, true);
         return edits.size();
     }
@@ -164,6 +168,14 @@ public class CaseRepository {
         cv.put("date_reviewed", DateUtils.today());
         cv.put("updated_at", now);
         db.getWritableDatabase().update(DbHelper.T_CASES, cv, "case_number=?", new String[]{caseNumber});
+        c.setComplexity(complexity);
+        c.setStatus(status);
+        c.setRemarks(remarks == null ? "" : remarks);
+        c.setReviewerId(reviewerId);
+        c.setDateReviewed(DateUtils.today());
+        c.setUpdatedAt(now);
+        User owner = new UserRepository(context).getUser(c.getResidentId());
+        if (owner != null) new FirestoreDataRepository(context).saveCase(c, owner.getAttendingId(), false);
 
         User reviewer = new UserRepository(context).getUser(reviewerId);
         String by = reviewer == null ? "your attending" : reviewer.getDisplayName();
@@ -197,6 +209,25 @@ public class CaseRepository {
             while (c.moveToNext()) out.add(fromCursor(c));
         }
         return out;
+    }
+
+    /** Applies cloud case fields to the local cache while retaining any resident-only patient name. */
+    public void cacheRemoteCase(PatientCase remote) {
+        ContentValues values = toValues(remote);
+        String localPatientName = "";
+        try (Cursor cursor = db.getReadableDatabase().query(DbHelper.T_CASES,
+                new String[]{"patient_name"}, "case_number=?", new String[]{remote.getCaseNumber()}, null, null, null)) {
+            if (cursor.moveToFirst()) localPatientName = UserRepository.str(cursor, "patient_name");
+        }
+        values.put("patient_name", localPatientName);
+        values.remove("case_number");
+        db.getWritableDatabase().insertWithOnConflict(DbHelper.T_CASES, null,
+                mergeCaseNumber(values, remote.getCaseNumber()), SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    private static ContentValues mergeCaseNumber(ContentValues values, String caseNumber) {
+        values.put("case_number", caseNumber);
+        return values;
     }
 
     static PatientCase fromCursor(Cursor c) {

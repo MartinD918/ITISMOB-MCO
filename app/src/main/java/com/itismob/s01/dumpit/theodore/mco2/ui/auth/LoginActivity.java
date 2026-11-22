@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
@@ -17,13 +18,13 @@ import com.itismob.s01.dumpit.theodore.mco2.MainActivity;
 import com.itismob.s01.dumpit.theodore.mco2.R;
 import com.itismob.s01.dumpit.theodore.mco2.data.SampleData;
 import com.itismob.s01.dumpit.theodore.mco2.data.SessionManager;
-import com.itismob.s01.dumpit.theodore.mco2.data.UserRepository;
+import com.itismob.s01.dumpit.theodore.mco2.data.FirestoreDataRepository;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
 
 /**
- * Log-In (owner: Chiuten). Checks credentials with Firebase Authentication, then uses the
- * local profile during migration to route the account to its role-based home screen.
+ * Log-In (owner: Chiuten). Checks credentials with Firebase Authentication and loads the
+ * role profile from Cloud Firestore before routing to the role-based home screen.
  * Skipped automatically if a session is already remembered.
  */
 public class LoginActivity extends AppCompatActivity {
@@ -31,7 +32,6 @@ public class LoginActivity extends AppCompatActivity {
     private TextInputLayout emailTil, passwordTil;
     private TextInputEditText emailEt, passwordEt;
     private SessionManager session;
-    private UserRepository users;
     private FirebaseAuth auth;
     private MaterialButton loginBtn;
 
@@ -51,8 +51,6 @@ public class LoginActivity extends AppCompatActivity {
         UiUtils.enableEdgeToEdge(this);
         setContentView(R.layout.activity_login);
         UiUtils.applySystemBarInsets(findViewById(R.id.main));
-        users = new UserRepository(this);
-
         emailTil = findViewById(R.id.emailTil);
         passwordTil = findViewById(R.id.passwordTil);
         emailEt = findViewById(R.id.emailEt);
@@ -96,29 +94,38 @@ public class LoginActivity extends AppCompatActivity {
         passwordTil.setError(password.isEmpty() ? getString(R.string.login_error_password) : null);
         if (email.isEmpty() || password.isEmpty()) return;
 
-        // 2. Verify the password with Firebase; profiles remain local during this migration step.
+        // 2. Verify the password with Firebase Authentication.
         loginBtn.setEnabled(false);
         auth.signInWithEmailAndPassword(email, password).addOnCompleteListener(this, task -> {
-            loginBtn.setEnabled(true);
             if (!task.isSuccessful()) {
+                loginBtn.setEnabled(true);
                 int error = task.getException() instanceof FirebaseNetworkException
                         ? R.string.login_error_network : R.string.login_error_invalid;
                 passwordTil.setError(getString(error));
                 return;
             }
 
-            // 3. Find the local role/profile so existing screens can continue to work.
-            User user = users.findByEmail(email);
-            if (user == null || !user.isActive()) {
+            // 3. Load the trusted role/profile assigned in Firestore for this Auth UID.
+            FirebaseUser firebaseUser = auth.getCurrentUser();
+            if (firebaseUser == null) {
+                loginBtn.setEnabled(true);
                 auth.signOut();
                 passwordTil.setError(getString(R.string.login_error_invalid));
                 return;
             }
-
-            // 4. Remember the session and open the matching view.
-            session.login(user);
-            Toast.makeText(this, getString(R.string.login_welcome_fmt, user.getDisplayName()), Toast.LENGTH_SHORT).show();
-            openHome();
+            new FirestoreDataRepository(this).loadProfile(firebaseUser.getUid(), email, (user, error) -> {
+                loginBtn.setEnabled(true);
+                if (user == null) {
+                    auth.signOut();
+                    Toast.makeText(this, error == null ? "Firestore user profile is unavailable." : error,
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                // 4. Remember the profile and open the matching view.
+                session.login(user);
+                Toast.makeText(this, getString(R.string.login_welcome_fmt, user.getDisplayName()), Toast.LENGTH_SHORT).show();
+                openHome();
+            });
         });
     }
 

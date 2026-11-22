@@ -1,6 +1,6 @@
 # MedVault — state
 
-**Branch:** `codex/firebase-sdk-setup` · **MCO3 due:** 2026-12-03 (app + technical docs + WBS).
+**Branch:** `firebase-sdk-setup` · **MCO3 due:** 2026-12-03 (app + technical docs + WBS).
 Course requirement clarified 2026-11-22: Firebase Auth + Firestore are required; migration from local SQLite/sample data is underway. Bundled reference lists remain the offline fallback.
 Legend: ✅ built + checked on emulator · 🟡 built, not yet checked on emulator · ⬜ not started
 
@@ -10,7 +10,7 @@ Legend: ✅ built + checked on emulator · 🟡 built, not yet checked on emulat
 - ✅ Reference lists JSON → SQLite cache (`ReferenceRepository`)
 - ✅ Theme (HCI palette), icons, shared `CaseAdapter`, `StatusBadge`, `UiUtils`
 - ✅ Log-In with remembered session + demo chips (Chiuten's screen, done)
-- 🟡 Firebase Auth sign-in added; local SQLite profile still provides role routing (not emulator checked)
+- 🟡 Firebase Auth sign-in uses the matching Firestore `users/{uid}` profile for role/activation; SQLite retains the local screen cache (not emulator checked)
 - ✅ `MainActivity` + Universal Task Bar per role (resident / attending / admin), unread badge
 - ✅ Placeholder for every other screen; all Activities in the manifest
 
@@ -34,7 +34,7 @@ All checked on the emulator 2026-10-17 (second pass):
 Fixed in the second pass: TPAL warning wrongly fired for pregnant patients (G counts the current pregnancy); "Remove photo" showed with no photo.
 
 ## MCO3 (Sanson, 2026-11-16)
-- 🟡 Firebase project connected in Gradle; Auth provider enabled and three demo Auth users created; Firestore database created. Login/logout now use Firebase Auth; Firestore data migration and security rules remain.
+- 🟡 Firebase Auth + Firestore profile and case sync implemented; `firestore.rules` and setup steps added. Initial UID profile documents and Rules still need to be entered/published in Firebase Console, then emulator checked. Patient names remain device-local; reference lists stay local JSON/SQLite.
 - ✅ Phone notifications (shade + daily 8:00 alarm + permission + tap → Alerts)
 - ✅ Emulator QA + fix pass, every screen, all roles (3 fixes; screenshots in `docs/mco3/screenshots`)
 - ✅ Screenshots + architecture / use-case / database diagrams (`docs/mco3/diagrams`, regenerate with `python3 docs/mco3/diagrams/make_diagrams.py`)

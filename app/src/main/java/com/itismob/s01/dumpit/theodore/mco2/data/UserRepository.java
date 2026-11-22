@@ -16,10 +16,12 @@ import java.util.List;
 public class UserRepository {
 
     private final DbHelper db;
+    private final Context context;
 
     public UserRepository(Context context) {
-        this.db = DbHelper.getInstance(context);
-        SampleData.ensureSeeded(context);
+        this.context = context.getApplicationContext();
+        this.db = DbHelper.getInstance(this.context);
+        SampleData.ensureSeeded(this.context);
     }
 
     /** The matching active account, or null if the email/password is wrong or the account is deactivated. */
@@ -70,12 +72,21 @@ public class UserRepository {
     public void updateUser(User user) {
         db.getWritableDatabase().update(DbHelper.T_USERS, toValues(user), "id=?",
                 new String[]{String.valueOf(user.getId())});
+        new FirestoreDataRepository(context).saveUserProfile(user);
+    }
+
+    /** Stores a verified Firestore profile in the existing SQLite UI cache without echoing it back. */
+    void cacheRemoteProfile(User user) {
+        db.getWritableDatabase().update(DbHelper.T_USERS, toValues(user), "id=?",
+                new String[]{String.valueOf(user.getId())});
     }
 
     public void setActive(long userId, boolean active) {
         ContentValues cv = new ContentValues();
         cv.put("active", active ? 1 : 0);
         db.getWritableDatabase().update(DbHelper.T_USERS, cv, "id=?", new String[]{String.valueOf(userId)});
+        User user = getUser(userId);
+        if (user != null) new FirestoreDataRepository(context).saveUserProfile(user);
     }
 
     // ---- mapping ------------------------------------------------------------------------

@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return signedIn() && profile().role == 'ADMIN' && profile().active == true;
+    }
+
+    function isResident() {
+      return signedIn() && profile().role == 'RESIDENT' && profile().active == true;
+    }
+
+    function isAttending() {
+      return signedIn() && profile().role == 'ATTENDING' && profile().active == true;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin()
+        || (isAttending() && resource.data.attending_id == profile().local_id));
+      // User roles and account activation are assigned by an administrator in the console.
+      allow create, delete: if false;
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+          && request.resource.data.local_id == resource.data.local_id
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.active == resource.data.active);
+    }
+
+    match /cases/{caseNumber} {
+      function noPatientName() {
+        return !('patient_name' in request.resource.data);
+      }
+      function ownsCase() {
+        return isResident() && resource.data.resident_id == profile().local_id;
+      }
+      function assignedAttending() {
+        return isAttending() && resource.data.attending_id == profile().local_id;
+      }
+
+      allow get, list: if isAdmin()
+        || (isResident() && resource.data.resident_id == profile().local_id)
+        || assignedAttending();
+      allow create: if isResident() && noPatientName()
+        && request.resource.data.keys().hasOnly([
+          'case_number', 'resident_id', 'attending_id', 'date_admitted', 'date_discharged',
+          'patient_age', 'gravidity', 'parity', 'tpal', 'category', 'diagnosis', 'indication',
+          'procedure_name', 'procedure_date', 'anesthesia', 'outcome', 'resident_role', 'rotation',
+          'status', 'complexity', 'remarks', 'reviewer_id', 'date_reviewed', 'created_at', 'updated_at'
+        ])
+        && request.resource.data.case_number == caseNumber
+        && request.resource.data.resident_id == profile().local_id
+        && request.resource.data.attending_id == profile().attending_id
+        && request.resource.data.status == 'PENDING';
+      allow update: if noPatientName() && (
+        (ownsCase() && resource.data.status in ['PENDING', 'FLAGGED']
+          && request.resource.data.resident_id == resource.data.resident_id
+          && request.resource.data.attending_id == resource.data.attending_id
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'date_admitted', 'date_discharged', 'patient_age', 'gravidity', 'parity', 'tpal',
+            'category', 'diagnosis', 'indication', 'procedure_name', 'procedure_date',
+            'anesthesia', 'outcome', 'resident_role', 'rotation', 'status', 'updated_at'
+          ]))
+        || (assignedAttending()
+          && request.resource.data.resident_id == resource.data.resident_id
+          && request.resource.data.attending_id == resource.data.attending_id
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'complexity', 'remarks', 'reviewer_id', 'date_reviewed', 'updated_at'
+          ]))
+        || isAdmin()
+      );
+      allow delete: if false;
+    }
+  }
+}
