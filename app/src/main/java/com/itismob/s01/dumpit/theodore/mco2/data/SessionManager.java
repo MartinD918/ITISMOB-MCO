@@ -3,6 +3,7 @@ package com.itismob.s01.dumpit.theodore.mco2.data;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.google.firebase.auth.FirebaseAuth;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
 
 /**
@@ -31,7 +32,8 @@ public class SessionManager {
     }
 
     public void logout() {
-        // Keep the last email so the login form can pre-fill it.
+        // 1. Sign out remotely; 2. keep the last email so the login form can pre-fill it.
+        FirebaseAuth.getInstance().signOut();
         prefs.edit().remove(KEY_USER_ID).remove(KEY_ROLE).apply();
     }
 

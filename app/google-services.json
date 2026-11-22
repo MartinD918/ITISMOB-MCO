@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "299288111762",
+    "project_id": "medvault-fa45e",
+    "storage_bucket": "medvault-fa45e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:299288111762:android:4bf716b530d2b5f957144b",
+        "android_client_info": {
+          "package_name": "com.itismob.s01.dumpit.theodore.mco2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCNdkf9Crouo8rsusHX9Lwnd0R2z2V5Vg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

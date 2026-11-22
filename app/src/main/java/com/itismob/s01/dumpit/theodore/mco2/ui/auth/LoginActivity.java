@@ -7,6 +7,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
@@ -20,8 +22,8 @@ import com.itismob.s01.dumpit.theodore.mco2.model.User;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
 
 /**
- * Log-In (owner: Chiuten). Checks the email and password, remembers the session
- * (SharedPreferences) and opens the home screen for the account's role.
+ * Log-In (owner: Chiuten). Checks credentials with Firebase Authentication, then uses the
+ * local profile during migration to route the account to its role-based home screen.
  * Skipped automatically if a session is already remembered.
  */
 public class LoginActivity extends AppCompatActivity {
@@ -30,17 +32,21 @@ public class LoginActivity extends AppCompatActivity {
     private TextInputEditText emailEt, passwordEt;
     private SessionManager session;
     private UserRepository users;
+    private FirebaseAuth auth;
+    private MaterialButton loginBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         session = new SessionManager(this);
+        auth = FirebaseAuth.getInstance();
 
-        // 1. Already logged in → straight to home ("session is remembered until logout").
-        if (session.isLoggedIn()) {
+        // 1. Keep a remembered session only while Firebase still has the signed-in account.
+        if (session.isLoggedIn() && auth.getCurrentUser() != null) {
             openHome();
             return;
         }
+        if (session.isLoggedIn()) session.logout();
 
         UiUtils.enableEdgeToEdge(this);
         setContentView(R.layout.activity_login);
@@ -51,7 +57,7 @@ public class LoginActivity extends AppCompatActivity {
         passwordTil = findViewById(R.id.passwordTil);
         emailEt = findViewById(R.id.emailEt);
         passwordEt = findViewById(R.id.passwordEt);
-        MaterialButton loginBtn = findViewById(R.id.loginBtn);
+        loginBtn = findViewById(R.id.loginBtn);
 
         // 2. Pre-fill the last email used on this phone.
         emailEt.setText(session.getLastEmail());
@@ -90,17 +96,30 @@ public class LoginActivity extends AppCompatActivity {
         passwordTil.setError(password.isEmpty() ? getString(R.string.login_error_password) : null);
         if (email.isEmpty() || password.isEmpty()) return;
 
-        // 2. Check the account against the on-device users table.
-        User user = users.authenticate(email, password);
-        if (user == null) {
-            passwordTil.setError(getString(R.string.login_error_invalid));
-            return;
-        }
+        // 2. Verify the password with Firebase; profiles remain local during this migration step.
+        loginBtn.setEnabled(false);
+        auth.signInWithEmailAndPassword(email, password).addOnCompleteListener(this, task -> {
+            loginBtn.setEnabled(true);
+            if (!task.isSuccessful()) {
+                int error = task.getException() instanceof FirebaseNetworkException
+                        ? R.string.login_error_network : R.string.login_error_invalid;
+                passwordTil.setError(getString(error));
+                return;
+            }
 
-        // 3. Remember the session and open the matching view.
-        session.login(user);
-        Toast.makeText(this, getString(R.string.login_welcome_fmt, user.getDisplayName()), Toast.LENGTH_SHORT).show();
-        openHome();
+            // 3. Find the local role/profile so existing screens can continue to work.
+            User user = users.findByEmail(email);
+            if (user == null || !user.isActive()) {
+                auth.signOut();
+                passwordTil.setError(getString(R.string.login_error_invalid));
+                return;
+            }
+
+            // 4. Remember the session and open the matching view.
+            session.login(user);
+            Toast.makeText(this, getString(R.string.login_welcome_fmt, user.getDisplayName()), Toast.LENGTH_SHORT).show();
+            openHome();
+        });
     }
 
     private void openHome() {
