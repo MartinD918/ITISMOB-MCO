@@ -8,8 +8,9 @@ MCO3 = final app + technical documentation (incl. database data dictionary).
 
 Stack: **Java + XML views**, `findViewById`, Material 3, RecyclerView, Fragments for the
 bottom tabs, Activities for everything else, SQLite + SharedPreferences, MPAndroidChart for
-charts. No Kotlin, no Compose, no ViewBinding. **No backend** (decided 2026-11-16: the course
-does not require one) — all data stays on the phone; screens only talk to repositories, never SQL.
+charts. No Kotlin, no Compose, no ViewBinding. Firebase Authentication + Cloud Firestore are
+required course integrations; the app is migrating from sample-data repositories. Screens
+should only talk to repositories, never SQL.
 
 ## Who owns what
 

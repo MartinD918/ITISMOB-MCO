@@ -67,5 +67,6 @@
     <string name="login_error_email">Enter your email</string>
     <string name="login_error_password">Enter your password</string>
     <string name="login_error_invalid">Wrong email or password, or the account is deactivated.</string>
+    <string name="login_error_network">Could not reach Firebase. Check your connection and try again.</string>
     <string name="login_welcome_fmt">Welcome, %1$s</string>
 </resources>

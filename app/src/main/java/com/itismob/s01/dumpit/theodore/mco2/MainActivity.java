@@ -17,6 +17,8 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.itismob.s01.dumpit.theodore.mco2.data.FirestoreDataRepository;
 import com.itismob.s01.dumpit.theodore.mco2.data.NotificationRepository;
 import com.itismob.s01.dumpit.theodore.mco2.data.SessionManager;
 import com.itismob.s01.dumpit.theodore.mco2.data.UserRepository;
@@ -55,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
     private BottomNavigationView bottomNav;
     private User user;
     private int currentTab;
+    private ListenerRegistration cloudCaseListener;
 
     /** Android 13+ asks before an app may post phone notifications. */
     private final ActivityResultLauncher<String> notificationPermission =
@@ -75,6 +78,8 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
+        // 1a. Keep the local cache updated with cases visible to this account.
+        cloudCaseListener = new FirestoreDataRepository(this).listenForCases(user);
 
         UiUtils.enableEdgeToEdge(this);
         setContentView(R.layout.activity_main);
@@ -139,6 +144,12 @@ public class MainActivity extends AppCompatActivity {
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt(STATE_TAB, currentTab);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (cloudCaseListener != null) cloudCaseListener.remove();
+        super.onDestroy();
     }
 
     /** Switches the visible tab. Public so a tab can jump to another (e.g. dashboard → My Cases). */

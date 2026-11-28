@@ -7,6 +7,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
@@ -15,13 +18,13 @@ import com.itismob.s01.dumpit.theodore.mco2.MainActivity;
 import com.itismob.s01.dumpit.theodore.mco2.R;
 import com.itismob.s01.dumpit.theodore.mco2.data.SampleData;
 import com.itismob.s01.dumpit.theodore.mco2.data.SessionManager;
-import com.itismob.s01.dumpit.theodore.mco2.data.UserRepository;
+import com.itismob.s01.dumpit.theodore.mco2.data.FirestoreDataRepository;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
 
 /**
- * Log-In (owner: Chiuten). Checks the email and password, remembers the session
- * (SharedPreferences) and opens the home screen for the account's role.
+ * Log-In (owner: Chiuten). Checks credentials with Firebase Authentication and loads the
+ * role profile from Cloud Firestore before routing to the role-based home screen.
  * Skipped automatically if a session is already remembered.
  */
 public class LoginActivity extends AppCompatActivity {
@@ -29,29 +32,30 @@ public class LoginActivity extends AppCompatActivity {
     private TextInputLayout emailTil, passwordTil;
     private TextInputEditText emailEt, passwordEt;
     private SessionManager session;
-    private UserRepository users;
+    private FirebaseAuth auth;
+    private MaterialButton loginBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         session = new SessionManager(this);
+        auth = FirebaseAuth.getInstance();
 
-        // 1. Already logged in → straight to home ("session is remembered until logout").
-        if (session.isLoggedIn()) {
+        // 1. Keep a remembered session only while Firebase still has the signed-in account.
+        if (session.isLoggedIn() && auth.getCurrentUser() != null) {
             openHome();
             return;
         }
+        if (session.isLoggedIn()) session.logout();
 
         UiUtils.enableEdgeToEdge(this);
         setContentView(R.layout.activity_login);
         UiUtils.applySystemBarInsets(findViewById(R.id.main));
-        users = new UserRepository(this);
-
         emailTil = findViewById(R.id.emailTil);
         passwordTil = findViewById(R.id.passwordTil);
         emailEt = findViewById(R.id.emailEt);
         passwordEt = findViewById(R.id.passwordEt);
-        MaterialButton loginBtn = findViewById(R.id.loginBtn);
+        loginBtn = findViewById(R.id.loginBtn);
 
         // 2. Pre-fill the last email used on this phone.
         emailEt.setText(session.getLastEmail());
@@ -90,17 +94,39 @@ public class LoginActivity extends AppCompatActivity {
         passwordTil.setError(password.isEmpty() ? getString(R.string.login_error_password) : null);
         if (email.isEmpty() || password.isEmpty()) return;
 
-        // 2. Check the account against the on-device users table.
-        User user = users.authenticate(email, password);
-        if (user == null) {
-            passwordTil.setError(getString(R.string.login_error_invalid));
-            return;
-        }
+        // 2. Verify the password with Firebase Authentication.
+        loginBtn.setEnabled(false);
+        auth.signInWithEmailAndPassword(email, password).addOnCompleteListener(this, task -> {
+            if (!task.isSuccessful()) {
+                loginBtn.setEnabled(true);
+                int error = task.getException() instanceof FirebaseNetworkException
+                        ? R.string.login_error_network : R.string.login_error_invalid;
+                passwordTil.setError(getString(error));
+                return;
+            }
 
-        // 3. Remember the session and open the matching view.
-        session.login(user);
-        Toast.makeText(this, getString(R.string.login_welcome_fmt, user.getDisplayName()), Toast.LENGTH_SHORT).show();
-        openHome();
+            // 3. Load the trusted role/profile assigned in Firestore for this Auth UID.
+            FirebaseUser firebaseUser = auth.getCurrentUser();
+            if (firebaseUser == null) {
+                loginBtn.setEnabled(true);
+                auth.signOut();
+                passwordTil.setError(getString(R.string.login_error_invalid));
+                return;
+            }
+            new FirestoreDataRepository(this).loadProfile(firebaseUser.getUid(), email, (user, error) -> {
+                loginBtn.setEnabled(true);
+                if (user == null) {
+                    auth.signOut();
+                    Toast.makeText(this, error == null ? "Firestore user profile is unavailable." : error,
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                // 4. Remember the profile and open the matching view.
+                session.login(user);
+                Toast.makeText(this, getString(R.string.login_welcome_fmt, user.getDisplayName()), Toast.LENGTH_SHORT).show();
+                openHome();
+            });
+        });
     }
 
     private void openHome() {

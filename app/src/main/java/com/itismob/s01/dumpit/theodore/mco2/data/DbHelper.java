@@ -11,8 +11,8 @@ import com.itismob.s01.dumpit.theodore.mco2.util.PasswordHasher;
 /**
  * The on-device SQLite database. Every screen goes through a repository
  * (UserRepository, CaseRepository, ...) instead of using this class directly.
- * All data stays on the phone (no backend server in this build), so
- * {@code cases.patient_name} never leaves the device (Data Privacy Act).
+ * SQLite is the on-device cache for repository-backed screens. Cloud case records omit
+ * {@code cases.patient_name}, which remains on this device only (Data Privacy Act).
  */
 public class DbHelper extends SQLiteOpenHelper {
 
