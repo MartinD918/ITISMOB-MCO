@@ -4,6 +4,9 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
 
 import com.itismob.s01.dumpit.theodore.mco2.model.AppNotification;
 import com.itismob.s01.dumpit.theodore.mco2.model.CaseEdit;
@@ -101,7 +104,7 @@ public class CaseRepository {
         c.setUpdatedAt(now);
         db.getWritableDatabase().insert(DbHelper.T_CASES, null, toValues(c));
         User owner = new UserRepository(context).getUser(c.getResidentId());
-        if (owner != null) new FirestoreDataRepository(context).saveCase(c, owner.getAttendingId(), true);
+        if (owner != null) new FirestoreDataRepository(context).saveCase(c, owner.getAttendingId(), true, this::notifyCloudSyncError);
         notifyAttendingOfNewCase(c, now, false);
         return true;
     }
@@ -146,7 +149,7 @@ public class CaseRepository {
             w.endTransaction();
         }
         User owner = new UserRepository(context).getUser(updated.getResidentId());
-        if (owner != null) new FirestoreDataRepository(context).saveCase(updated, owner.getAttendingId(), false);
+        if (owner != null) new FirestoreDataRepository(context).saveCase(updated, owner.getAttendingId(), false, this::notifyCloudSyncError);
         if (resubmitted) notifyAttendingOfNewCase(updated, now, true);
         return edits.size();
     }
@@ -175,7 +178,7 @@ public class CaseRepository {
         c.setDateReviewed(DateUtils.today());
         c.setUpdatedAt(now);
         User owner = new UserRepository(context).getUser(c.getResidentId());
-        if (owner != null) new FirestoreDataRepository(context).saveCase(c, owner.getAttendingId(), false);
+        if (owner != null) new FirestoreDataRepository(context).saveCase(c, owner.getAttendingId(), false, this::notifyCloudSyncError);
 
         User reviewer = new UserRepository(context).getUser(reviewerId);
         String by = reviewer == null ? "your attending" : reviewer.getDisplayName();
@@ -188,6 +191,12 @@ public class CaseRepository {
         new NotificationRepository(context).add(new AppNotification(c.getResidentId(),
                 approved ? AppNotification.TYPE_APPROVED : AppNotification.TYPE_FLAGGED,
                 title, message, caseNumber, "", now));
+    }
+
+    private void notifyCloudSyncError(String message) {
+        new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(context,
+                "Saved locally, but cloud sync failed: " + (message == null ? "check connection." : message),
+                Toast.LENGTH_LONG).show());
     }
 
     private void notifyAttendingOfNewCase(PatientCase c, long now, boolean resubmitted) {

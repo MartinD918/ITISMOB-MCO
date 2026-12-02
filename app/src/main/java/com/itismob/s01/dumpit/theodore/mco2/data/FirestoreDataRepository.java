@@ -3,6 +3,7 @@ package com.itismob.s01.dumpit.theodore.mco2.data;
 import android.content.Context;
 import android.util.Log;
 
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -13,6 +14,7 @@ import com.itismob.s01.dumpit.theodore.mco2.model.User;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 /** Firestore adapter for authenticated profiles and case records; reference data stays local. */
 public class FirestoreDataRepository {
@@ -122,8 +124,49 @@ public class FirestoreDataRepository {
         return fields;
     }
 
+    /** Provisions a new Firebase Auth account and Firestore profile without signing out the admin. */
+    public void provisionUserAccount(User user, String rawPassword, ProfileCallback callback) {
+        FirebaseApp provisionApp = getOrCreateProvisionApp();
+        FirebaseAuth secondaryAuth = FirebaseAuth.getInstance(provisionApp);
+        secondaryAuth.createUserWithEmailAndPassword(user.getEmail().trim(), rawPassword)
+                .addOnSuccessListener(result -> {
+                    if (result.getUser() == null) {
+                        callback.onResult(null, "Firebase Auth did not return a user ID.");
+                        return;
+                    }
+                    String uid = result.getUser().getUid();
+                    firestore.collection("users").document(uid).set(toUserDocument(user))
+                            .addOnSuccessListener(unused -> {
+                                secondaryAuth.signOut();
+                                callback.onResult(user, null);
+                            })
+                            .addOnFailureListener(e -> {
+                                Log.e(TAG, "Could not create Firestore user profile", e);
+                                secondaryAuth.signOut();
+                                callback.onResult(null, "Auth created, but Firestore profile failed: " + e.getMessage());
+                            });
+                })
+                .addOnFailureListener(e -> {
+                    Log.e(TAG, "Could not create Firebase Auth account", e);
+                    callback.onResult(null, "Could not provision Firebase account: " + e.getMessage());
+                });
+    }
+
+    private FirebaseApp getOrCreateProvisionApp() {
+        final String name = "AdminProvisioner";
+        for (FirebaseApp app : FirebaseApp.getApps(context)) {
+            if (name.equals(app.getName())) return app;
+        }
+        return FirebaseApp.initializeApp(context, FirebaseApp.getInstance().getOptions(), name);
+    }
+
     /** Listens to only the cases the signed-in role is allowed to see and refreshes SQLite cache rows. */
     public ListenerRegistration listenForCases(User user) {
+        return listenForCases(user, null);
+    }
+
+    /** Listens to cases visible to the signed-in role, caches them locally, and notifies {@code onUpdated}. */
+    public ListenerRegistration listenForCases(User user, Runnable onUpdated) {
         com.google.firebase.firestore.Query query = firestore.collection("cases");
         if (user.isResident()) query = query.whereEqualTo("resident_id", user.getId());
         else if (user.isAttending()) query = query.whereEqualTo("attending_id", user.getId());
@@ -134,23 +177,35 @@ public class FirestoreDataRepository {
             }
             if (snapshot == null) return;
             CaseRepository cases = new CaseRepository(context);
+            boolean updated = false;
             for (DocumentSnapshot doc : snapshot.getDocuments()) {
                 PatientCase remote = fromCaseDocument(doc);
-                if (remote != null) cases.cacheRemoteCase(remote);
+                if (remote != null) {
+                    cases.cacheRemoteCase(remote);
+                    updated = true;
+                }
             }
+            if (updated && onUpdated != null) onUpdated.run();
         });
     }
 
     /** Uploads case fields except the local-only patient name. */
     public void saveCase(PatientCase c, long attendingId, boolean createOnly) {
+        saveCase(c, attendingId, createOnly, null);
+    }
+
+    /** Uploads case fields except the local-only patient name, reporting errors to {@code onError}. */
+    public void saveCase(PatientCase c, long attendingId, boolean createOnly, Consumer<String> onError) {
         Map<String, Object> fields = toCaseDocument(c, attendingId);
         com.google.firebase.firestore.DocumentReference ref = firestore.collection("cases").document(c.getCaseNumber());
-        if (createOnly) {
-            // Firestore rules accept this only as a new document; existing case numbers cannot be claimed.
-            ref.set(fields).addOnFailureListener(e -> Log.e(TAG, "Could not create cloud case", e));
-        } else {
-            ref.set(fields, SetOptions.merge()).addOnFailureListener(e -> Log.e(TAG, "Could not update cloud case", e));
-        }
+        com.google.android.gms.tasks.Task<Void> task = createOnly
+                // Firestore rules accept this only as a new document; existing case numbers cannot be claimed.
+                ? ref.set(fields)
+                : ref.set(fields, SetOptions.merge());
+        task.addOnFailureListener(e -> {
+            Log.e(TAG, createOnly ? "Could not create cloud case" : "Could not update cloud case", e);
+            if (onError != null) onError.accept(e.getMessage());
+        });
     }
 
     private static Map<String, Object> toCaseDocument(PatientCase c, long attendingId) {

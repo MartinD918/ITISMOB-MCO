@@ -47,6 +47,7 @@ import com.itismob.s01.dumpit.theodore.mco2.model.PatientCase;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
 import com.itismob.s01.dumpit.theodore.mco2.ui.cases.CaseDetailActivity;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.CaseAdapter;
+import com.itismob.s01.dumpit.theodore.mco2.ui.common.Refreshable;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
 import com.itismob.s01.dumpit.theodore.mco2.util.CaseStats;
 import com.itismob.s01.dumpit.theodore.mco2.util.DateUtils;
@@ -64,7 +65,7 @@ import java.util.Map;
  * Also reused by the attending's Resident Detail screen, so it only touches
  * {@link MainActivity} when it is really hosted there.
  */
-public class ResidentDashboardFragment extends Fragment {
+public class ResidentDashboardFragment extends Fragment implements Refreshable {
 
     public static final String ARG_RESIDENT_ID = "residentId";
 
@@ -168,6 +169,11 @@ public class ResidentDashboardFragment extends Fragment {
     public void onResume() {
         super.onResume();
         load();
+    }
+
+    @Override
+    public void refreshData() {
+        if (isAdded() && getView() != null) load();
     }
 
     // ---- loading -------------------------------------------------------------------------

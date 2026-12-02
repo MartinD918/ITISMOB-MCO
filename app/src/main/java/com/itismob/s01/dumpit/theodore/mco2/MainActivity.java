@@ -31,6 +31,7 @@ import com.itismob.s01.dumpit.theodore.mco2.ui.auth.LoginActivity;
 import com.itismob.s01.dumpit.theodore.mco2.ui.cases.CaseFormActivity;
 import com.itismob.s01.dumpit.theodore.mco2.ui.cases.CaseListFragment;
 import com.itismob.s01.dumpit.theodore.mco2.ui.cases.CaseSearchActivity;
+import com.itismob.s01.dumpit.theodore.mco2.ui.common.Refreshable;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
 import com.itismob.s01.dumpit.theodore.mco2.ui.export.ExportSummaryActivity;
 import com.itismob.s01.dumpit.theodore.mco2.ui.notifications.NotificationsFragment;
@@ -79,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         // 1a. Keep the local cache updated with cases visible to this account.
-        cloudCaseListener = new FirestoreDataRepository(this).listenForCases(user);
+        cloudCaseListener = new FirestoreDataRepository(this).listenForCases(user, this::onRemoteCasesUpdated);
 
         UiUtils.enableEdgeToEdge(this);
         setContentView(R.layout.activity_main);
@@ -150,6 +151,14 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         if (cloudCaseListener != null) cloudCaseListener.remove();
         super.onDestroy();
+    }
+
+    private void onRemoteCasesUpdated() {
+        if (isFinishing() || isDestroyed()) return;
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragmentContainer);
+        if (current instanceof Refreshable) ((Refreshable) current).refreshData();
+        ReminderGenerator.run(this, user);
+        refreshNotificationBadge();
     }
 
     /** Switches the visible tab. Public so a tab can jump to another (e.g. dashboard → My Cases). */

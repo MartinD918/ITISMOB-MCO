@@ -23,6 +23,7 @@ import com.itismob.s01.dumpit.theodore.mco2.data.SessionManager;
 import com.itismob.s01.dumpit.theodore.mco2.data.UserRepository;
 import com.itismob.s01.dumpit.theodore.mco2.model.PatientCase;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.CaseAdapter;
+import com.itismob.s01.dumpit.theodore.mco2.ui.common.Refreshable;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
 
 import java.util.ArrayList;
@@ -33,7 +34,7 @@ import java.util.List;
  * newest first, with chips to narrow the list by review status (each chip shows its count).
  * Tapping a row opens the case details. Also usable for another resident's id (attending view).
  */
-public class CaseListFragment extends Fragment {
+public class CaseListFragment extends Fragment implements Refreshable {
 
     public static final String ARG_RESIDENT_ID = "residentId";
 
@@ -81,6 +82,11 @@ public class CaseListFragment extends Fragment {
     public void onResume() {
         super.onResume();
         load();
+    }
+
+    @Override
+    public void refreshData() {
+        if (isAdded() && getView() != null) load();
     }
 
     /** Reads the cases, updates the chip counts and shows the ones that match the chosen chip. */

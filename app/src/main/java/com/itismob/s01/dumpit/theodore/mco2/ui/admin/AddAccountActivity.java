@@ -11,6 +11,7 @@ import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.itismob.s01.dumpit.theodore.mco2.R;
+import com.itismob.s01.dumpit.theodore.mco2.data.FirestoreDataRepository;
 import com.itismob.s01.dumpit.theodore.mco2.data.ReferenceRepository;
 import com.itismob.s01.dumpit.theodore.mco2.data.UserRepository;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
@@ -162,8 +163,16 @@ public class AddAccountActivity extends AppCompatActivity {
             emailTil.setError(getString(R.string.admin_error_email_taken));
             return;
         }
-        Toast.makeText(this, getString(R.string.admin_add_saved_fmt, AttUi.nameOf(u)), Toast.LENGTH_LONG).show();
-        finish();
+        View saveBtn = findViewById(R.id.saveBtn);
+        saveBtn.setEnabled(false);
+        new FirestoreDataRepository(this).provisionUserAccount(u, password, (provisioned, error) -> {
+            saveBtn.setEnabled(true);
+            String msg = provisioned != null
+                    ? getString(R.string.admin_add_saved_fmt, AttUi.nameOf(u))
+                    : getString(R.string.admin_add_saved_fmt, AttUi.nameOf(u)) + " (Cloud sync failed: " + error + ")";
+            Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+            finish();
+        });
     }
 
     private static String text(TextView view) {

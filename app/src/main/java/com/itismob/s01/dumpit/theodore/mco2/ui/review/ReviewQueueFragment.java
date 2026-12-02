@@ -23,6 +23,7 @@ import com.itismob.s01.dumpit.theodore.mco2.model.PatientCase;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
 import com.itismob.s01.dumpit.theodore.mco2.ui.attending.AttUi;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.CaseAdapter;
+import com.itismob.s01.dumpit.theodore.mco2.ui.common.Refreshable;
 import com.itismob.s01.dumpit.theodore.mco2.ui.common.UiUtils;
 
 import java.util.ArrayList;
@@ -35,7 +36,7 @@ import java.util.Map;
  * oldest first, with a chip row to narrow the list to one resident. Tap a case to open
  * {@link CaseReviewActivity}.
  */
-public class ReviewQueueFragment extends Fragment {
+public class ReviewQueueFragment extends Fragment implements Refreshable {
 
     private static final long ALL = 0;
 
@@ -78,6 +79,11 @@ public class ReviewQueueFragment extends Fragment {
     public void onResume() {
         super.onResume();
         load();
+    }
+
+    @Override
+    public void refreshData() {
+        if (isAdded() && getView() != null) load();
     }
 
     /** Re-reads the queue; called on resume so a just-reviewed case disappears. */

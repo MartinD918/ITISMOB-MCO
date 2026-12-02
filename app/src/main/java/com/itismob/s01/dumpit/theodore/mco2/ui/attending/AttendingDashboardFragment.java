@@ -27,6 +27,7 @@ import com.itismob.s01.dumpit.theodore.mco2.data.SessionManager;
 import com.itismob.s01.dumpit.theodore.mco2.data.UserRepository;
 import com.itismob.s01.dumpit.theodore.mco2.model.PatientCase;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
+import com.itismob.s01.dumpit.theodore.mco2.ui.common.Refreshable;
 import com.itismob.s01.dumpit.theodore.mco2.util.CaseStats;
 import com.itismob.s01.dumpit.theodore.mco2.util.ChartBuckets;
 import com.itismob.s01.dumpit.theodore.mco2.util.ProgressSummary;
@@ -43,7 +44,7 @@ import java.util.Map;
  * totals, cases per resident (bar graph), a pie-chart slideshow of case types per resident,
  * a resident progress table with per-procedure drop-downs, and workload distribution.
  */
-public class AttendingDashboardFragment extends Fragment {
+public class AttendingDashboardFragment extends Fragment implements Refreshable {
 
     private View contentLl, emptyState;
     private TextView welcomeTv, overviewTv, workloadNoteTv;
@@ -105,6 +106,11 @@ public class AttendingDashboardFragment extends Fragment {
     public void onResume() {
         super.onResume();
         load();
+    }
+
+    @Override
+    public void refreshData() {
+        if (isAdded() && getView() != null) load();
     }
 
     /** Reads everything again so the numbers are fresh after a review. */

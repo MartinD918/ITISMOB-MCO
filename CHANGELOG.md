@@ -1,9 +1,12 @@
 # Changelog
 
+## 2026-12-02
+- 11:22 — Refresh open screens when cloud cases update, warn the user if cloud saving fails, and create Firebase accounts when an admin adds a new user (Refreshable, FirestoreDataRepository, CaseRepository, MainActivity, CaseListFragment, ReviewQueueFragment, ResidentDashboardFragment, AttendingDashboardFragment, AddAccountActivity) — Dumpit
+
 ## 2026-11-22
-- 00:12 — Added Firebase Google Services plugin, Auth and Firestore SDK dependencies (build.gradle.kts, app/build.gradle.kts) — Dumpit
-- 11:36 — Connected login/logout to Firebase Auth while retaining SQLite profiles for role routing; updated backend requirement and migration notes (LoginActivity, SessionManager, strings.xml, STATE.md, AGENTS.md) — Codex
-- 13:46 — Added Firestore profile lookup and updates, role-scoped case sync through SQLite cache, patient-name exclusion, security rules, and setup guide; kept reference lists local (FirestoreDataRepository, UserRepository, CaseRepository, LoginActivity, MainActivity, firestore.rules, docs/firebase, README, DbHelper, STATE.md) — Codex
+- 00:12 — Added Firebase Auth and Firestore libraries to the project (build.gradle.kts, app/build.gradle.kts) — Dumpit
+- 11:36 — Connected login and logout to Firebase Auth while keeping local profiles for role routing (LoginActivity, SessionManager, strings.xml, STATE.md, AGENTS.md) — Dumpit
+- 13:46 — Added Firestore profile and case syncing with SQLite caching while keeping patient names on-device only (FirestoreDataRepository, UserRepository, CaseRepository, LoginActivity, MainActivity, firestore.rules, docs/firebase, README, DbHelper, STATE.md) — Dumpit
 
 ## 2026-10-17
 - 12:00 — Foundation: data layer (SQLite + repositories + sample data), reference lists JSON, theme, Log-In, role-based Universal Task Bar, placeholders for every screen, dev kit files (AGENTS.md, CLAUDE.md, STATE.md) — Sanson
