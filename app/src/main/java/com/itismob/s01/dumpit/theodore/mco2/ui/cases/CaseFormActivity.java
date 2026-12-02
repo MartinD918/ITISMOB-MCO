@@ -237,6 +237,7 @@ public class CaseFormActivity extends AppCompatActivity {
 
     private CaseValidator.Input blankInput() {
         CaseValidator.Input in = new CaseValidator.Input();
+        in.caseNumber = cases.generateNextCaseNumber();
         in.rotation = me.getRotation() == null ? "" : me.getRotation();       // default: the resident's rotation
         return in;
     }

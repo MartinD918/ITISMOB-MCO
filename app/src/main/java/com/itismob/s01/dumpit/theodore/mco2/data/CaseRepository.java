@@ -13,9 +13,12 @@ import com.itismob.s01.dumpit.theodore.mco2.model.CaseEdit;
 import com.itismob.s01.dumpit.theodore.mco2.model.PatientCase;
 import com.itismob.s01.dumpit.theodore.mco2.model.User;
 import com.itismob.s01.dumpit.theodore.mco2.util.CaseDiff;
+import com.itismob.s01.dumpit.theodore.mco2.util.CaseNumberGenerator;
 import com.itismob.s01.dumpit.theodore.mco2.util.DateUtils;
 
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -58,7 +61,7 @@ public class CaseRepository {
         List<PatientCase> pending = query(
                 "status=? AND resident_id IN (SELECT id FROM " + DbHelper.T_USERS + " WHERE attending_id=?)",
                 new String[]{PatientCase.STATUS_PENDING, String.valueOf(attendingId)});
-        java.util.Collections.reverse(pending);
+        Collections.reverse(pending);
         return pending;
     }
 
@@ -71,6 +74,19 @@ public class CaseRepository {
     }
 
     public boolean isCaseNumberTaken(String caseNumber) { return getOwnerId(caseNumber) != 0; }
+
+    /** Generates the next sequential case number for the current year, e.g. "2026-00389". */
+    public String generateNextCaseNumber() {
+        int year = Calendar.getInstance().get(Calendar.YEAR);
+        List<String> existing = new ArrayList<>();
+        try (Cursor c = db.getReadableDatabase().query(DbHelper.T_CASES, new String[]{"case_number"},
+                null, null, null, null, null)) {
+            while (c.moveToNext()) {
+                existing.add(c.getString(0));
+            }
+        }
+        return CaseNumberGenerator.generateNext(existing, year);
+    }
 
     public List<CaseEdit> getEditHistory(String caseNumber) {
         List<CaseEdit> out = new ArrayList<>();

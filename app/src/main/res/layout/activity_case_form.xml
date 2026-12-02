@@ -112,7 +112,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:hint="@string/form_hint_case_number"
-                    app:helperText="@string/form_help_case_number"
                     app:startIconDrawable="@drawable/ic_lock">
 
                     <com.google.android.material.textfield.TextInputEditText
