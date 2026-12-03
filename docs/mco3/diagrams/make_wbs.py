@@ -1,7 +1,7 @@
 """Draws the Work Breakdown Structure charts (two pages) in the style of the course template.
 
 Run:  python3 docs/mco3/diagrams/make_wbs.py   → wbs_1.svg, wbs_2.svg (render to PNG with a browser)
-Doers follow the group's task sheet; shared/foundation work and the MCO3 pass are Sanson's.
+Doers follow the group's task sheet and git history; documentation follows the group's MCO3 section poll.
 """
 import html
 import os
@@ -23,6 +23,10 @@ PAGE_1 = [
                             ("Pending / for-revision\nlists", "Dumpit")]),
     ("Patient Case Log", [("List of case logs\n(My Cases)", "Dumpit"), ("New log + case\nownership lock", "Estrella"),
                           ("Case details, edit,\nedit history", "Estrella")]),
+    ("Cloud Sync\n(Firebase)", [("Firebase sign-in\n(Authentication)", "Dumpit"),
+                                 ("Firestore sync of\ncases + profiles", "Dumpit"),
+                                 ("Admin creates Firebase\naccounts, sync alerts", "Dumpit"),
+                                 ("Auto-generated\ncase numbers", "Dumpit")]),
 ]
 PAGE_2 = [
     ("Search & Filter", [("Resident – case search\n& filter", "Dumpit"), ("Resident – search results", "Navato"),
@@ -36,10 +40,15 @@ PAGE_2 = [
                                      ("Phone notifications\n+ daily alarm", "Sanson")]),
     ("Export Case Summary", [("Filters + live preview", "Sanson"), ("PDF export", "Sanson"),
                              ("CSV export", "Sanson")]),
-    ("Testing &\nDocumentation", [("Emulator QA pass,\nfixes, password hashing", "Sanson"),
-                                   ("Screenshots +\ndiagrams", "Sanson"),
-                                   ("Technical documentation\n(draft of all sections)", "Sanson"),
-                                   ("Review of own\nscreens' sections", "All members")]),
+    ("Testing & QA", [("Emulator QA pass\n+ bug fixes", "Sanson"),
+                      ("Password hashing\n(PBKDF2)", "Sanson"),
+                      ("Unit tests\n(119 tests)", "Sanson, Dumpit")]),
+    ("Documentation\n& Demo", [("Overview of\nthe Project", "Estrella"),
+                                ("User-Interface", "Chiuten"),
+                                ("Architecture Overview", "Dumpit"),
+                                ("Codebase Overview", "Sanson"),
+                                ("Database Schema", "Navato"),
+                                ("Demo video", "All members")]),
 ]
 
 
@@ -52,7 +61,8 @@ def text(x, y, s, size, weight="normal", anchor="middle"):
 
 
 def chart(features, page):
-    W, H = 1600, 960
+    most = max(len(t) for _, t in features)
+    W, H = 1900, 300 + most * 140
     col_w, gap = 290, 22
     total = len(features) * col_w + (len(features) - 1) * gap
     x0 = (W - total) / 2

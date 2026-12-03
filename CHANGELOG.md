@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-03
+- WBS updated: Cloud Sync (Firebase) column for Dumpit's work, Documentation & Demo column from the group's section split, cover names (docs/mco3/MedVault_MCO3_WBS.docx, diagrams/make_wbs.py, wbs_1/wbs_2) — Sanson
 - Codebase Overview section for the MCO3 technical documentation, updated for the Firebase sync (docs/mco3/codebase_overview.html) — Sanson
 
 ## 2026-12-02
