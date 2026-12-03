@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-03
+- Codebase Overview section for the MCO3 technical documentation, updated for the Firebase sync (docs/mco3/codebase_overview.html) — Sanson
+
 ## 2026-12-02
 - 11:22 — Refresh open screens when cloud cases update, warn the user if cloud saving fails, and create Firebase accounts when an admin adds a new user (Refreshable, FirestoreDataRepository, CaseRepository, MainActivity, CaseListFragment, ReviewQueueFragment, ResidentDashboardFragment, AttendingDashboardFragment, AddAccountActivity) — Dumpit
 

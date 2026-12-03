@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MedVault – Codebase Overview</title>
+<style>
+  body { font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #000; max-width: 820px; margin: 24px auto; padding: 0 16px; }
+  h2 { font-size: 14pt; margin: 18pt 0 6pt; }
+  h3 { font-size: 12pt; margin: 14pt 0 4pt; }
+  p { margin: 0 0 8pt; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; font-size: 10pt; }
+  th, td { border: 1px solid #000; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+  th { background: #d9d9d9; font-weight: bold; }
+  code { font-family: "Courier New", monospace; font-size: 10pt; }
+  .cap { font-style: italic; font-size: 10pt; text-align: center; margin: 0 0 10pt; }
+  ul, ol { margin: 0 0 8pt; }
+  li { margin-bottom: 3pt; }
+</style>
+</head>
+<body>
+
+<h2>Codebase Overview</h2>
+
+<p>MedVault is a single-module Android Studio project written in Java. All of its source code is under the package <code>com.itismob.s01.dumpit.theodore.mco2</code>, which contains about 10,500 lines of Java in 74 source files, 51 XML layouts, and 20 unit-test classes (119 tests). Sign-in uses Firebase Authentication, and user profiles and case records are synced to Cloud Firestore. A local SQLite database on the phone acts as the app's working copy (cache), so screens load instantly and work offline, while the patient's name is kept only on the device and never uploaded. The code is organized into packages that follow the four tiers in the Architecture Overview: <b>ui</b> (Presentation), <b>ui/notifications</b> and <b>data/SessionManager</b> (Application / Service), <b>util</b> and <b>model</b> (Business), and <b>data</b> (Data Access).</p>
+
+<h3>Technology Stack</h3>
+<table>
+  <tr><th style="width:28%">Part</th><th>What is used</th></tr>
+  <tr><td>Language and UI</td><td>Java 11; XML layouts accessed through <code>findViewById</code>; Material Components 1.14 (Material 3 theme)</td></tr>
+  <tr><td>Navigation</td><td>One home Activity (<code>MainActivity</code>) that swaps Fragments for the bottom-bar tabs; separate Activities for every other screen</td></tr>
+  <tr><td>Lists</td><td><code>RecyclerView</code> with an Adapter and ViewHolder per list; <code>ViewPager2</code> for swipeable dashboard panels</td></tr>
+  <tr><td>Cloud services</td><td>Firebase Authentication (email and password sign-in) and Cloud Firestore (<code>users</code> and <code>cases</code> collections), added through the Firebase BoM 35.2.0; access is restricted by security rules in <code>firestore.rules</code></td></tr>
+  <tr><td>Local storage</td><td>SQLite through <code>SQLiteOpenHelper</code> (database <code>medvault.db</code>) as the on-device cache; SharedPreferences for the login session</td></tr>
+  <tr><td>Charts</td><td>MPAndroidChart 3.1.0 (bar, horizontal bar, line, and pie charts)</td></tr>
+  <tr><td>Notifications</td><td><code>NotificationManager</code> with a notification channel, <code>AlarmManager</code> for a daily 8:00 AM check, and the <code>POST_NOTIFICATIONS</code> permission on Android 13+</td></tr>
+  <tr><td>Export</td><td><code>android.graphics.pdf.PdfDocument</code> for PDF, plain-text CSV, and <code>FileProvider</code> with the Android share sheet</td></tr>
+  <tr><td>Build and testing</td><td>Gradle (Android Gradle Plugin 9.4), minimum SDK 26 (Android 8.0), target SDK 37; JUnit 4</td></tr>
+</table>
+<p class="cap">Table: Technology stack</p>
+
+<h3>Project Structure</h3>
+<table>
+  <tr><th style="width:22%">Folder / package</th><th style="width:40%">Responsibility</th><th>Main classes</th></tr>
+  <tr><td><code>MainActivity</code></td><td>Home screen for all three roles. Holds the bottom navigation bar, shows the unread-notification badge, asks for notification permission, and starts the daily reminder.</td><td>MainActivity</td></tr>
+  <tr><td><code>model/</code></td><td>Plain data objects (private fields with getters and setters) and the allowed values for status, complexity, category, role, and notification type.</td><td>User, PatientCase, CaseEdit, AppNotification, Requirement</td></tr>
+  <tr><td><code>data/</code></td><td>The only code that reads or writes data: SQLite, SharedPreferences, and Cloud Firestore.</td><td>DbHelper, FirestoreDataRepository, UserRepository, CaseRepository, NotificationRepository, ReferenceRepository, SessionManager, SampleData</td></tr>
+  <tr><td><code>util/</code></td><td>Plain-Java business rules (validation, filtering, statistics, export, password hashing). No Android code, so all of it is unit-tested.</td><td>CaseValidator, CaseNumberGenerator, CaseFilter, CaseStats, CaseDiff, NotificationRules, PasswordHasher, CsvExporter, and others</td></tr>
+  <tr><td><code>ui/auth</code></td><td>Log-in screen (Firebase Authentication, then the user's role profile from Firestore)</td><td>LoginActivity</td></tr>
+  <tr><td><code>ui/resident</code>, <code>ui/cases</code></td><td>Resident dashboard; case list, case form (new / edit), case details with edit history, and case search</td><td>ResidentDashboardFragment, CaseListFragment, CaseFormActivity, CaseDetailActivity, CaseSearchActivity</td></tr>
+  <tr><td><code>ui/attending</code>, <code>ui/review</code>, <code>ui/search</code></td><td>Attending dashboard, supervised residents, review queue and case review, resident search</td><td>AttendingDashboardFragment, ResidentListFragment, ResidentDetailActivity, ReviewQueueFragment, CaseReviewActivity, ResidentSearchActivity</td></tr>
+  <tr><td><code>ui/admin</code></td><td>Department overview and account management</td><td>AdminDashboardFragment, UserManagementFragment, AddAccountActivity, EditUserActivity</td></tr>
+  <tr><td><code>ui/profile</code></td><td>View and edit profile, log out</td><td>ProfileFragment, EditProfileActivity</td></tr>
+  <tr><td><code>ui/notifications</code></td><td>Alerts tab, reminder generation, phone notifications, daily alarm</td><td>NotificationsFragment, ReminderGenerator, PhoneNotifier, ReminderAlarm</td></tr>
+  <tr><td><code>ui/export</code></td><td>Export Case Summary preview and PDF builder</td><td>ExportSummaryActivity, PdfExporter</td></tr>
+  <tr><td><code>ui/common</code></td><td>Parts reused by many screens (case cards, status badges, helpers) and the <code>Refreshable</code> interface that lets a tab reload when cloud data changes</td><td>CaseAdapter, CaseViewHolder, StatusBadge, UiUtils, Refreshable</td></tr>
+  <tr><td><code>res/</code></td><td>51 layouts (<code>activity_*</code>, <code>fragment_*</code>, <code>item_*</code>); one strings file per feature; colors and theme</td><td>e.g. activity_case_form.xml, strings_review.xml</td></tr>
+  <tr><td><code>assets/</code></td><td>Dropdown options, board minimum requirements, and evaluation dates</td><td>reference_lists.json</td></tr>
+  <tr><td><code>firestore.rules</code>, <code>app/google-services.json</code></td><td>Firestore security rules (role-based access; any case containing a patient name is rejected) and the Firebase project configuration</td><td>—</td></tr>
+  <tr><td><code>app/src/test</code></td><td>Unit tests for every class in <code>util/</code></td><td>CaseValidatorTest, CaseFilterTest, PasswordHasherTest, and others</td></tr>
+</table>
+<p class="cap">Table: Folder and package structure</p>
+
+<h3>Major Components and Their Responsibilities</h3>
+
+<p><b>1. Presentation Layer (<code>ui/</code>, <code>res/</code>).</b> Each screen is either an Activity or a Fragment with its own XML layout. Screens only display data and collect input; they ask the repositories for data and pass it to the <code>util/</code> classes for checking and counting. Lists use a RecyclerView Adapter and ViewHolder, and dashboards draw their charts with MPAndroidChart. <code>MainActivity</code> reads the signed-in user's role and loads the matching set of tabs, so residents, attendings, and admins each see only their own views.</p>
+
+<p><b>2. Application / Service Layer.</b> These classes run app-wide workflows rather than single screens.</p>
+<table>
+  <tr><th style="width:28%">Class</th><th>Responsibility</th></tr>
+  <tr><td>SessionManager</td><td>Remembers who is signed in (user ID and role) in SharedPreferences until they log out, so the app opens straight to the right dashboard. Logging out also signs the user out of Firebase.</td></tr>
+  <tr><td>Cloud sync listener (in MainActivity)</td><td>While the app is open, listens for case changes in Firestore that the user is allowed to see, copies them into SQLite, and reloads the open tab so new cases and reviews appear without restarting.</td></tr>
+  <tr><td>ReminderGenerator</td><td>Creates in-app reminders for incomplete logs, flagged cases, and upcoming evaluations.</td></tr>
+  <tr><td>PhoneNotifier</td><td>Posts unread alerts as real Android notifications (at most three, plus a summary).</td></tr>
+  <tr><td>ReminderAlarm</td><td>A BroadcastReceiver that runs the reminder check every day at 8:00 AM and re-arms itself after the phone restarts.</td></tr>
+  <tr><td>PdfExporter</td><td>Draws the case summary into a PDF page by page and hands it to the share sheet.</td></tr>
+</table>
+
+<p><b>3. Business Layer (<code>util/</code>, <code>model/</code>).</b> All core rules live in plain Java classes with no Android code, which makes them easy to test.</p>
+<table>
+  <tr><th style="width:28%">Class</th><th>Responsibility</th></tr>
+  <tr><td>CaseValidator</td><td>Checks the case form: required fields, valid dates and ages, and the obstetric TPAL rule.</td></tr>
+  <tr><td>CaseNumberGenerator</td><td>Creates the next case number automatically in the format <code>YYYY-NNNNN</code> (e.g. 2026-00389), so no two cases share a number.</td></tr>
+  <tr><td>ReviewValidator, AccountValidator</td><td>Check the attending review form (complexity and decision must be chosen, and a remark is required when flagging) and the admin account form.</td></tr>
+  <tr><td>CaseDiff</td><td>Compares a case before and after editing and lists each changed field for the edit history.</td></tr>
+  <tr><td>CaseFilter, ResidentSearch, UserFilter</td><td>Search and filter cases, residents, and user accounts.</td></tr>
+  <tr><td>CaseStats, ChartBuckets, ProgressSummary, WorkloadStats</td><td>Compute every number on the dashboards: progress toward board requirements, cases per category, and workload per resident.</td></tr>
+  <tr><td>NotificationRules, PushRules</td><td>Decide which reminders to create and which unread alerts should appear on the phone.</td></tr>
+  <tr><td>ExportRange, CaseSummary, CsvExporter</td><td>Pick the cases in a date range, total them, and write the CSV file.</td></tr>
+  <tr><td>PasswordHasher</td><td>Turns passwords into salted PBKDF2-SHA256 hashes for the on-device account records, so no plain password is ever saved on the phone.</td></tr>
+</table>
+
+<p><b>4. Data Access Layer (<code>data/</code>).</b> The repositories are the only classes that touch the database; every screen goes through them.</p>
+<table>
+  <tr><th style="width:28%">Class</th><th>Responsibility</th></tr>
+  <tr><td>FirestoreDataRepository</td><td>The bridge to Firebase: loads a user's role profile at sign-in, creates Firebase accounts when an admin adds a user, saves cases and profile changes to Firestore (always leaving out the patient's name), and listens for cloud updates.</td></tr>
+  <tr><td>DbHelper</td><td>Creates the six SQLite tables and upgrades older installs to the current version (3) without losing data.</td></tr>
+  <tr><td>UserRepository</td><td>Local copy of user accounts, roles, and resident–attending assignments; activating or deactivating users. Profile changes are also sent to Firestore.</td></tr>
+  <tr><td>CaseRepository</td><td>Saves and loads cases, gives each new case its generated case number and refuses a number that is already used (Case Ownership Lock), records edit history, and saves attending reviews (which also create notifications). Every save goes to SQLite first and is then sent to Firestore; if the cloud save fails, the user is warned that the case was saved only on the phone.</td></tr>
+  <tr><td>NotificationRepository</td><td>Stores in-app alerts, unread counts, and which alerts were already sent to the phone.</td></tr>
+  <tr><td>ReferenceRepository</td><td>Loads <code>reference_lists.json</code> into SQLite on first run and supplies dropdown options, board requirements, and evaluation dates.</td></tr>
+  <tr><td>SampleData</td><td>Fills the app with 15 demo accounts and about 400 realistic (fictional) cases on first launch so every screen can be demonstrated.</td></tr>
+</table>
+
+<h3>Example Flow: Logging a New Case</h3>
+<ol>
+  <li>The resident taps <b>+ New Log</b>, which opens <code>CaseFormActivity</code>. Its dropdowns are filled by <code>ReferenceRepository</code>.</li>
+  <li>On <b>Save</b>, <code>CaseValidator</code> checks the input and shows an error beside any invalid field.</li>
+  <li>The case is given the next case number from <code>CaseNumberGenerator</code>, and <code>CaseRepository</code> double-checks that no other case already uses it, which ties the case to this resident (Case Ownership Lock).</li>
+  <li><code>CaseRepository</code> saves the case with status <i>Pending</i> in SQLite, then <code>FirestoreDataRepository</code> uploads it to Cloud Firestore without the patient's name.</li>
+  <li>The attending's app receives the new case through the cloud sync listener, and it appears in their review queue. When the attending approves or flags it in <code>CaseReviewActivity</code>, <code>CaseRepository</code> updates the status and creates a notification for the resident.</li>
+  <li>If the case is flagged, the resident edits it; <code>CaseDiff</code> records each changed field in the edit history and the case returns to <i>Pending</i>.</li>
+</ol>
+
+<h3>Coding Conventions and Testing</h3>
+<ul>
+  <li>Every class starts with a short comment naming its screen and purpose; longer methods use numbered step comments.</li>
+  <li>View IDs follow a consistent style (e.g. <code>emailEt</code>, <code>loginBtn</code>, <code>casesRv</code>), and all screens share one toolbar layout.</li>
+  <li>All on-screen text is kept in string resources, split into one file per feature so group members do not edit the same file.</li>
+  <li>Business logic in <code>util/</code> is written test-first. Before every commit the project must pass <code>./gradlew testDebugUnitTest assembleDebug</code> (all 119 unit tests plus a full build).</li>
+  <li>Every change is logged with its date and author in <code>CHANGELOG.md</code>.</li>
+</ul>
+
+</body>
+</html>
